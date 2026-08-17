@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Study App — Minimal</title>
+<style>
+:root{
+  --bg:#f7f8fb;
+  --panel:#ffffff;
+  --line:#e7eaf0;
+  --text:#1f2937;
+  --muted:#667085;
+  --primary:#461E96;
+  --secondary:#00B4E6;
+  --ok:#00DC8C;
+  --bad:#E6008C;
+  --soft:#f3f5f9;
+  --shadow:0 8px 24px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-weight:700;font-size:20px;margin-bottom:4px}
+.brand-sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.nav-group{margin:18px 0}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 0}
+.nav-btn{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:10px 12px;border-radius:10px;color:var(--text);cursor:pointer;font-size:14px;margin-bottom:6px}
+.nav-btn:hover{background:var(--soft)}
+.nav-btn.active{background:#efeafd;border-color:#d9cdfa;color:var(--primary);font-weight:700}
+.quiz-open{width:100%;border:none;background:var(--primary);color:#fff;padding:12px 14px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.main{padding:24px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.title{font-size:28px;font-weight:700;margin:0}
+.subtitle{font-size:14px;color:var(--muted);margin-top:4px}
+.surface{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.view{display:none}
+.view.active{display:block}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 12px;font-size:18px}
+.card p, .card li{line-height:1.55}
+.ex{background:var(--soft);padding:10px 12px;border-radius:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;border:1px solid var(--line);background:var(--soft);padding:6px 10px;border-radius:999px}
+.chip.done{background:#e8fbf4;border-color:#baf0db;color:#087a55}
+.chip.now{background:#efeafd;border-color:#d9cdfa;color:var(--primary)}
+.hero-card{padding:8px 2px 8px}
+.hero-card h1{margin:0;font-size:34px}
+.hero-card .sub{margin:8px 0 0;color:var(--muted)}
+.quiz-shell{max-width:960px;margin:0 auto;padding:20px}
+.quiz-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.quiz-tab{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}
+.quiz-tab.active{background:#efeafd;border-color:#d9cdfa;color:var(--primary);font-weight:700}
+.quiz-set{display:none}
+.quiz-set.active{display:block}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.q-num{font-size:12px;color:var(--muted)}
+.answer{width:100%;margin-top:10px;padding:12px 13px;border:1px solid #d0d5dd;border-radius:10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:none;background:var(--primary);color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.secondary{background:#fff;color:var(--text);border:1px solid var(--line)}
+.result{margin-top:10px;font-size:14px;font-weight:700}
+.result.ok{color:#087a55}
+.result.bad{color:#b42318}
+.answer-key{margin-top:8px;font-size:14px;color:var(--muted)}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  .grid.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app" id="studyApp">
+  <aside class="sidebar">
+    <div class="brand">日本語 Study App</div>
+    <div class="brand-sub">Minimal review + separate quiz mode</div>
+    <button class="quiz-open" onclick="openQuizWindow()">Open Quiz Mode ↗</button>
+    <div class="nav-group">
+      <div class="nav-label">Study Mode</div>
+      <button class="nav-btn" data-view="home">Home</button><button class="nav-btn" data-view="vocab">語彙 Vocab</button><button class="nav-btn" data-view="particles">助詞 Particles</button><button class="nav-btn" data-view="grammar">文法 Grammar</button><button class="nav-btn" data-view="location">場所 Location</button><button class="nav-btn" data-view="phrases">会話 Phrases</button><button class="nav-btn" data-view="mistakes">よくある間違い</button><button class="nav-btn" data-view="progress">進捗 Progress</button><button class="nav-btn" data-view="daily">毎日の復習 Daily Review</button><button class="nav-btn" data-view="quick">早見表 Quick Reference</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 class="title" id="pageTitle">Home</h1>
+        <div class="subtitle">App-style navigation instead of one long page</div>
+      </div>
+    </div>
+    <div class="surface">
+      <section class="view" id="view-home" data-title="Home">
+    <div class="hero-card">
+      <h1>日本語 復習ノート</h1>
+      <p class="sub">N5 Reference, Ch.1–10</p>
+      <div class="chips">
+        <span class="chip done">Ch.1–8 ✓ 100%</span>
+        <span class="chip">Ch.9 · 90%</span>
+        <span class="chip now">Ch.10 · ~45% (今ここ)</span>
+        <span class="chip">Ch.11–25 · 未着手</span>
+      </div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>How this app works</h3><ul><li>Use the left navigation to switch topics.</li><li>Open <strong>Quiz Mode</strong> in a separate browser tab for practice.</li><li>Type answers and check them instantly.</li><li>Use <strong>Study Mode</strong> for quick review without the long-scroll layout.</li></ul></div>
+      <div class="card"><h3>Focus now</h3><ul><li>Particles: は / が / に / で</li><li>あります / います</li><li>Location patterns</li><li>Invitations: 〜ませんか / 〜ましょう</li></ul></div>
+    </div>
+    </section><section class="view" id="view-vocab" data-title="語彙 Vocab">
+    <div class="grid two">
+      <div class="card"><h3>People</h3><ul><li>かぞく — family</li><li>ともだち — friend</li><li>つま — wife (my own)</li><li>おくさん — wife (someone else's)</li><li>おかあさん — mother</li><li>おとうさん — father</li><li>かれ — he / boyfriend</li><li>かのじょ — she / girlfriend</li><li>だれ — who</li></ul></div>
+      <div class="card"><h3>Food & Drinks</h3><ul><li>みず — water</li><li>おちゃ — tea</li><li>コーヒー — coffee</li><li>パン — bread</li><li>すし — sushi</li><li>ごはん — rice / meal</li><li>さかな — fish</li><li>にく — meat</li><li>ケーキ — cake</li><li>ぎゅうにゅう — milk</li></ul></div>
+      <div class="card"><h3>Places</h3><ul><li>うち — home</li><li>レストラン — restaurant</li><li>コンビニ — convenience store</li><li>えき — station</li><li>がっこう — school</li><li>だいがく — university</li></ul></div>
+      <div class="card"><h3>Objects / Time / More</h3><ul><li>ほん — book</li><li>でんわ — phone</li><li>かばん — bag</li><li>しゃしん — photo</li><li>きっぷ — ticket</li><li>とけい — watch / clock</li><li>きょう — today</li><li>まいにち — every day</li><li>まいあさ — every morning</li></ul></div>
+    </div>
+    <div class="card"><h3>Adjectives</h3><p>おいしい / きれい / しずか / おもしろい / あたらしい / やすい / やさしい / ゆうめい / いそがしい / おおきい / ちいさい / たかい / たのしい / げんき / すき / きらい / じょうず / へた</p></div>
+    </section><section class="view" id="view-particles" data-title="助詞 Particles">
+    <div class="grid two">
+      <div class="card"><h3>は</h3><p>Topic marker.</p><p class="ex">わたしはコーヒーがすきです。</p></div>
+      <div class="card"><h3>が</h3><p>Subject/specification marker. Used with すき, きらい, わかる, じょうず, へた, あります, います.</p><p class="ex">にほんごがわかります。</p></div>
+      <div class="card"><h3>を</h3><p>Direct object marker.</p><p class="ex">パンをたべます。</p></div>
+      <div class="card"><h3>に</h3><p>Recipient / source / location of existence.</p><p class="ex">ともだちにあげます。うちにつまがいます。</p></div>
+      <div class="card"><h3>へ</h3><p>Direction of movement.</p><p class="ex">えきへいきます。</p></div>
+      <div class="card"><h3>で</h3><p>Location of action.</p><p class="ex">レストランでたべます。</p></div>
+      <div class="card"><h3>と</h3><p>And / with.</p><p class="ex">パンとコーヒー。ともだちといきます。</p></div>
+      <div class="card"><h3>の / も</h3><p>Possession / also.</p><p class="ex">わたしのほん。コーヒーもおねがいします。</p></div>
+    </div>
+    </section><section class="view" id="view-grammar" data-title="文法 Grammar">
+    <div class="grid two">
+      <div class="card"><h3>Core patterns</h3><ul><li>N は N です</li><li>N は N が すきです</li><li>N は N が わかります</li><li>Place で V</li><li>Place へ いきます</li><li>Person に Object を あげます / もらいます</li><li>Place に Object が あります</li><li>Place に Person が います</li></ul></div>
+      <div class="card"><h3>Ch.10 focus</h3><ul><li>THING → あります</li><li>PERSON / ANIMAL → います</li><li>Place に Thing が あります</li><li>Place に Person が います</li><li>Thing は Place に あります</li><li>Person は Place に います</li></ul></div>
+    </div>
+    <div class="card"><h3>Invitations & reasons</h3><ul><li>〜ませんか = invitation</li><li>〜ましょう = let's</li><li>〜から = because</li></ul><p class="ex">おちゃをのみませんか。 はい、いきましょう。 おもしろいですから。</p></div>
+    </section><section class="view" id="view-location" data-title="場所 Location">
+    <div class="card"><h3>Location words</h3><p>ここ / そこ / あそこ / どこ / うえ / した / まえ / うしろ / なか / そと / となり / ちかく / あいだ</p></div>
+    <div class="grid two">
+      <div class="card"><p class="ex">つくえのうえにほんがあります。</p></div>
+      <div class="card"><p class="ex">えきのまえにレストランがあります。</p></div>
+      <div class="card"><p class="ex">かばんのなかにでんわがあります。</p></div>
+      <div class="card"><p class="ex">えきのちかくにだいがくがあります。</p></div>
+    </div>
+    </section><section class="view" id="view-phrases" data-title="会話 Phrases">
+    <div class="card"><ul><li>これはなんですか。</li><li>どこですか。</li><li>〜はどこですか。</li><li>ありがとうございます。</li><li>どういたしまして。</li><li>おねがいします。</li><li>〜をください。</li><li>すみません。</li><li>いっしょにいきませんか。</li><li>はい、いきましょう。</li></ul></div>
+    </section><section class="view" id="view-mistakes" data-title="よくある間違い">
+    <div class="grid two">
+      <div class="card"><h3>Spelling</h3><ul><li>にはん → にほん</li><li>サカー → サッカー</li><li>カーキ → ケーキ</li><li>おいし → おいしい</li><li>たねしみ → たのしい</li></ul></div>
+      <div class="card"><h3>Particles</h3><ul><li>つまがレストランがいます → つまはレストランにいます</li><li>かんじぜんぜんわかりません → かんじがぜんぜんわかりません</li></ul></div>
+    </div>
+    </section><section class="view" id="view-progress" data-title="進捗 Progress">
+    <div class="card"><ul><li>Ch.1–8 — complete</li><li>Ch.9 — strong</li><li>Ch.10 — active focus</li><li>Ch.11–25 — not started</li></ul></div>
+    </section><section class="view" id="view-daily" data-title="毎日の復習 Daily Review">
+    <div class="grid two">
+      <div class="card"><h3>15–20 minute loop</h3><ul><li>5 min Vocabulary</li><li>5 min Particles</li><li>5 min Sentence production</li><li>5 min Reading / listening</li></ul></div>
+      <div class="card"><h3>Daily target</h3><ul><li>1 sentence with あります／います</li><li>1 location sentence</li><li>1 sentence with 〜から or 〜ませんか</li></ul></div>
+    </div>
+    </section><section class="view" id="view-quick" data-title="早見表 Quick Reference">
+    <div class="grid two">
+      <div class="card"><h3>Particles</h3><p>は・が・を・に・へ・で・と・の・も</p></div>
+      <div class="card"><h3>Verbs</h3><p>いきます・たべます・のみます・かいます・のります・あげます・もらいます・わかります・あります・います</p></div>
+      <div class="card"><h3>Adjectives</h3><p>おいしい・きれい・しずか・おもしろい・あたらしい・やすい・やさしい・ゆうめい・おおきい・ちいさい・たのしい・すき・きらい・じょうず・へた</p></div>
+      <div class="card"><h3>Patterns</h3><p>〜がすきです / 〜がわかります / 〜をたべます / 〜へいきます / 〜でたべます / 〜にあります / 〜にいます / 〜ませんか / 〜ましょう / 〜から</p></div>
+    </div>
+    </section>
+    </div>
+  </main>
+</div>
+
+<template id="quizTemplate">
+  <div class="quiz-shell">
+    <div class="topbar">
+      <div>
+        <h1 class="title">Quiz Mode</h1>
+        <div class="subtitle">Type your answers. Check one by one or score the whole set.</div>
+      </div>
+    </div>
+    <div class="scorebar">
+      <div>
+        <strong id="quizScore">Score: 0 / 0 checked</strong>
+        <div class="small">Exact answers are accepted, with light normalization for punctuation/case.</div>
+      </div>
+      <div class="row">
+        <button class="btn secondary" onclick="resetCurrentQuiz()">Reset Current Set</button>
+        <button class="btn" onclick="gradeCurrentQuiz()">Check All</button>
+      </div>
+    </div>
+    <div class="quiz-tabs" id="quizTabs"></div>
+    <div id="quizSets"></div>
+  </div>
+</template>
+
+<script>
+const STUDY_PAGES = {"home": {"title": "Home", "body": "\n    <div class=\"hero-card\">\n      <h1>日本語 復習ノート</h1>\n      <p class=\"sub\">N5 Reference, Ch.1–10</p>\n      <div class=\"chips\">\n        <span class=\"chip done\">Ch.1–8 ✓ 100%</span>\n        <span class=\"chip\">Ch.9 · 90%</span>\n        <span class=\"chip now\">Ch.10 · ~45% (今ここ)</span>\n        <span class=\"chip\">Ch.11–25 · 未着手</span>\n      </div>\n    </div>\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>How this app works</h3><ul><li>Use the left navigation to switch topics.</li><li>Open <strong>Quiz Mode</strong> in a separate browser tab for practice.</li><li>Type answers and check them instantly.</li><li>Use <strong>Study Mode</strong> for quick review without the long-scroll layout.</li></ul></div>\n      <div class=\"card\"><h3>Focus now</h3><ul><li>Particles: は / が / に / で</li><li>あります / います</li><li>Location patterns</li><li>Invitations: 〜ませんか / 〜ましょう</li></ul></div>\n    </div>\n    "}, "vocab": {"title": "語彙 Vocab", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>People</h3><ul><li>かぞく — family</li><li>ともだち — friend</li><li>つま — wife (my own)</li><li>おくさん — wife (someone else's)</li><li>おかあさん — mother</li><li>おとうさん — father</li><li>かれ — he / boyfriend</li><li>かのじょ — she / girlfriend</li><li>だれ — who</li></ul></div>\n      <div class=\"card\"><h3>Food & Drinks</h3><ul><li>みず — water</li><li>おちゃ — tea</li><li>コーヒー — coffee</li><li>パン — bread</li><li>すし — sushi</li><li>ごはん — rice / meal</li><li>さかな — fish</li><li>にく — meat</li><li>ケーキ — cake</li><li>ぎゅうにゅう — milk</li></ul></div>\n      <div class=\"card\"><h3>Places</h3><ul><li>うち — home</li><li>レストラン — restaurant</li><li>コンビニ — convenience store</li><li>えき — station</li><li>がっこう — school</li><li>だいがく — university</li></ul></div>\n      <div class=\"card\"><h3>Objects / Time / More</h3><ul><li>ほん — book</li><li>でんわ — phone</li><li>かばん — bag</li><li>しゃしん — photo</li><li>きっぷ — ticket</li><li>とけい — watch / clock</li><li>きょう — today</li><li>まいにち — every day</li><li>まいあさ — every morning</li></ul></div>\n    </div>\n    <div class=\"card\"><h3>Adjectives</h3><p>おいしい / きれい / しずか / おもしろい / あたらしい / やすい / やさしい / ゆうめい / いそがしい / おおきい / ちいさい / たかい / たのしい / げんき / すき / きらい / じょうず / へた</p></div>\n    "}, "particles": {"title": "助詞 Particles", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>は</h3><p>Topic marker.</p><p class=\"ex\">わたしはコーヒーがすきです。</p></div>\n      <div class=\"card\"><h3>が</h3><p>Subject/specification marker. Used with すき, きらい, わかる, じょうず, へた, あります, います.</p><p class=\"ex\">にほんごがわかります。</p></div>\n      <div class=\"card\"><h3>を</h3><p>Direct object marker.</p><p class=\"ex\">パンをたべます。</p></div>\n      <div class=\"card\"><h3>に</h3><p>Recipient / source / location of existence.</p><p class=\"ex\">ともだちにあげます。うちにつまがいます。</p></div>\n      <div class=\"card\"><h3>へ</h3><p>Direction of movement.</p><p class=\"ex\">えきへいきます。</p></div>\n      <div class=\"card\"><h3>で</h3><p>Location of action.</p><p class=\"ex\">レストランでたべます。</p></div>\n      <div class=\"card\"><h3>と</h3><p>And / with.</p><p class=\"ex\">パンとコーヒー。ともだちといきます。</p></div>\n      <div class=\"card\"><h3>の / も</h3><p>Possession / also.</p><p class=\"ex\">わたしのほん。コーヒーもおねがいします。</p></div>\n    </div>\n    "}, "grammar": {"title": "文法 Grammar", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>Core patterns</h3><ul><li>N は N です</li><li>N は N が すきです</li><li>N は N が わかります</li><li>Place で V</li><li>Place へ いきます</li><li>Person に Object を あげます / もらいます</li><li>Place に Object が あります</li><li>Place に Person が います</li></ul></div>\n      <div class=\"card\"><h3>Ch.10 focus</h3><ul><li>THING → あります</li><li>PERSON / ANIMAL → います</li><li>Place に Thing が あります</li><li>Place に Person が います</li><li>Thing は Place に あります</li><li>Person は Place に います</li></ul></div>\n    </div>\n    <div class=\"card\"><h3>Invitations & reasons</h3><ul><li>〜ませんか = invitation</li><li>〜ましょう = let's</li><li>〜から = because</li></ul><p class=\"ex\">おちゃをのみませんか。 はい、いきましょう。 おもしろいですから。</p></div>\n    "}, "location": {"title": "場所 Location", "body": "\n    <div class=\"card\"><h3>Location words</h3><p>ここ / そこ / あそこ / どこ / うえ / した / まえ / うしろ / なか / そと / となり / ちかく / あいだ</p></div>\n    <div class=\"grid two\">\n      <div class=\"card\"><p class=\"ex\">つくえのうえにほんがあります。</p></div>\n      <div class=\"card\"><p class=\"ex\">えきのまえにレストランがあります。</p></div>\n      <div class=\"card\"><p class=\"ex\">かばんのなかにでんわがあります。</p></div>\n      <div class=\"card\"><p class=\"ex\">えきのちかくにだいがくがあります。</p></div>\n    </div>\n    "}, "phrases": {"title": "会話 Phrases", "body": "\n    <div class=\"card\"><ul><li>これはなんですか。</li><li>どこですか。</li><li>〜はどこですか。</li><li>ありがとうございます。</li><li>どういたしまして。</li><li>おねがいします。</li><li>〜をください。</li><li>すみません。</li><li>いっしょにいきませんか。</li><li>はい、いきましょう。</li></ul></div>\n    "}, "mistakes": {"title": "よくある間違い", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>Spelling</h3><ul><li>にはん → にほん</li><li>サカー → サッカー</li><li>カーキ → ケーキ</li><li>おいし → おいしい</li><li>たねしみ → たのしい</li></ul></div>\n      <div class=\"card\"><h3>Particles</h3><ul><li>つまがレストランがいます → つまはレストランにいます</li><li>かんじぜんぜんわかりません → かんじがぜんぜんわかりません</li></ul></div>\n    </div>\n    "}, "progress": {"title": "進捗 Progress", "body": "\n    <div class=\"card\"><ul><li>Ch.1–8 — complete</li><li>Ch.9 — strong</li><li>Ch.10 — active focus</li><li>Ch.11–25 — not started</li></ul></div>\n    "}, "daily": {"title": "毎日の復習 Daily Review", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>15–20 minute loop</h3><ul><li>5 min Vocabulary</li><li>5 min Particles</li><li>5 min Sentence production</li><li>5 min Reading / listening</li></ul></div>\n      <div class=\"card\"><h3>Daily target</h3><ul><li>1 sentence with あります／います</li><li>1 location sentence</li><li>1 sentence with 〜から or 〜ませんか</li></ul></div>\n    </div>\n    "}, "quick": {"title": "早見表 Quick Reference", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>Particles</h3><p>は・が・を・に・へ・で・と・の・も</p></div>\n      <div class=\"card\"><h3>Verbs</h3><p>いきます・たべます・のみます・かいます・のります・あげます・もらいます・わかります・あります・います</p></div>\n      <div class=\"card\"><h3>Adjectives</h3><p>おいしい・きれい・しずか・おもしろい・あたらしい・やすい・やさしい・ゆうめい・おおきい・ちいさい・たのしい・すき・きらい・じょうず・へた</p></div>\n      <div class=\"card\"><h3>Patterns</h3><p>〜がすきです / 〜がわかります / 〜をたべます / 〜へいきます / 〜でたべます / 〜にあります / 〜にいます / 〜ませんか / 〜ましょう / 〜から</p></div>\n    </div>\n    "}};
+const QUIZ_SETS = {"practice": {"title": "Active Practice", "items": [{"prompt": "かばん", "answer": "bag", "type": "text"}, {"prompt": "えき", "answer": "station", "type": "text"}, {"prompt": "ともだち", "answer": "friend", "type": "text"}, {"prompt": "04 \"buy\" → 日本語", "answer": "かいます", "type": "jp"}, {"prompt": "わたし＿＿コーヒー＿＿すきです。", "answer": "は が", "alts": ["は/が", "は が"], "type": "particles"}, {"prompt": "コンビニ＿＿コーヒー＿＿かいます。", "answer": "で を", "alts": ["で/を", "で を"], "type": "particles"}, {"prompt": "Translate: My wife drinks coffee every morning.", "answer": "つまはまいあさコーヒーをのみます。", "type": "jp"}, {"prompt": "Fix: コーヒーをすきです。", "answer": "コーヒーがすきです。", "type": "jp"}]}, "weekly": {"title": "Weekly Self-Test", "items": [{"prompt": "\"famous\" in Japanese", "answer": "ゆうめい", "type": "jp"}, {"prompt": "きっぷ means", "answer": "ticket", "type": "text"}, {"prompt": "わたし＿えいご＿すこしわかります。", "answer": "は が", "alts": ["は/が", "は が"], "type": "particles"}, {"prompt": "がっこう＿ともだち＿います。", "answer": "に が", "alts": ["に/が", "に が"], "type": "particles"}, {"prompt": "Negative polite of じょうずです", "answer": "じょうずじゃありません", "type": "jp"}, {"prompt": "Complete invite: おちゃを＿＿＿か。", "answer": "のみません", "type": "jp"}, {"prompt": "Translate: I understand a little Japanese.", "answer": "わたしはにほんごがすこしわかります。", "type": "jp"}, {"prompt": "Translate: There is a car in front of the house.", "answer": "うちのまえにくるまがあります。", "type": "jp"}]}, "master": {"title": "Master Quiz", "items": [{"prompt": "でんわ → English", "answer": "phone", "type": "text"}, {"prompt": "\"ticket\" → 日本語", "answer": "きっぷ", "type": "jp"}, {"prompt": "わたし＿がっこう＿いきます。", "answer": "は へ", "alts": ["は/へ", "は へ"], "type": "particles"}, {"prompt": "これはわたし＿かばんです。", "answer": "の", "type": "jp"}, {"prompt": "わたしはにほんご＿すこしわかります。", "answer": "が", "type": "jp"}, {"prompt": "Complete: つくえのうえにほんが＿＿。", "answer": "あります", "type": "jp"}, {"prompt": "Translate: I go to school with my wife.", "answer": "わたしはつまとがっこうへいきます。", "type": "jp"}, {"prompt": "Fix: がっこうでともだちがいます。", "answer": "がっこうにともだちがいます。", "type": "jp"}]}, "final": {"title": "Final Test", "items": [{"prompt": "\"expensive\" → Japanese", "answer": "たかい", "type": "jp"}, {"prompt": "とけい → English", "answer": "watch / clock", "alts": ["watch", "clock", "watch/clock"], "type": "text"}, {"prompt": "わたしは＿にく＿たべません。", "answer": "は を", "alts": ["は/を", "は を"], "type": "particles"}, {"prompt": "うち＿つま＿います。", "answer": "に が", "alts": ["に/が", "に が"], "type": "particles"}, {"prompt": "Complete: かんじが＿＿＿。", "answer": "わかりません", "type": "jp"}, {"prompt": "Translate: There is a watch on the desk.", "answer": "とけいがつくえのうえにあります。", "type": "jp"}, {"prompt": "Fix: コーヒーをすきです。", "answer": "コーヒーがすきです。", "type": "jp"}, {"prompt": "Situation: Invite a friend to drink tea together.", "answer": "いっしょにおちゃをのみませんか。", "type": "jp"}]}};
+
+function normalize(s){
+  return (s || '')
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/[。．\.!,]/g,'')
+    .replace(/\s+/g,' ');
+}
+
+function acceptedAnswers(item){
+  const arr = [item.answer].concat(item.alts || []);
+  return arr.map(normalize);
+}
+
+function setActiveView(key){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const view = document.getElementById('view-' + key);
+  if(view){
+    view.classList.add('active');
+    document.getElementById('pageTitle').textContent = view.dataset.title || key;
+    const btn = document.querySelector('.nav-btn[data-view="' + key + '"]');
+    if(btn) btn.classList.add('active');
+  }
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => setActiveView(btn.dataset.view));
+});
+setActiveView('home');
+
+let quizWin = null;
+function openQuizWindow(){
+  quizWin = window.open('', '_blank');
+  if(!quizWin){
+    alert('Pop-up blocked. Please allow pop-ups for this page.');
+    return;
+  }
+  const style = document.querySelector('style').outerHTML;
+  quizWin.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Quiz Mode</title>${style}</head><body style="background:var(--bg)"><div id="quizRoot"></div></body></html>`);
+  quizWin.document.close();
+  const root = quizWin.document.getElementById('quizRoot');
+  root.innerHTML = document.getElementById('quizTemplate').innerHTML;
+  quizWin.QUIZ_SETS = QUIZ_SETS;
+  quizWin.normalize = null;
+  injectQuizApp(quizWin);
+}
+
+function injectQuizApp(targetWin){
+  const d = targetWin.document;
+  const tabs = d.getElementById('quizTabs');
+  const sets = d.getElementById('quizSets');
+  const state = { current:'practice' };
+  targetWin.__quizState = state;
+
+  function norm(s){
+    return (s || '').toString().trim().toLowerCase().replace(/[。．\.!,]/g,'').replace(/\s+/g,' ');
+  }
+  function acc(item){
+    return [item.answer].concat(item.alts || []).map(norm);
+  }
+  function updateScore(){
+    const active = d.querySelector('.quiz-set.active');
+    if(!active) return;
+    const cards = [...active.querySelectorAll('.q-card')];
+    let checked = 0, correct = 0;
+    cards.forEach(card => {
+      if(card.dataset.checked === '1') checked += 1;
+      if(card.dataset.correct === '1') correct += 1;
+    });
+    d.getElementById('quizScore').textContent = `Score: ${correct} / ${checked} checked`;
+  }
+  targetWin.gradeCurrentQuiz = function(){
+    const active = d.querySelector('.quiz-set.active');
+    if(!active) return;
+    active.querySelectorAll('.check-btn').forEach(btn => btn.click());
+    updateScore();
+  }
+  targetWin.resetCurrentQuiz = function(){
+    const active = d.querySelector('.quiz-set.active');
+    if(!active) return;
+    active.querySelectorAll('.q-card').forEach(card => {
+      card.dataset.checked = '0';
+      card.dataset.correct = '0';
+      const input = card.querySelector('.answer');
+      if(input) input.value = '';
+      const result = card.querySelector('.result');
+      if(result) { result.textContent = ''; result.className = 'result'; }
+      const key = card.querySelector('.answer-key');
+      if(key) key.hidden = true;
+    });
+    updateScore();
+  }
+
+  Object.entries(targetWin.QUIZ_SETS).forEach(([key,set], idx) => {
+    const tab = d.createElement('button');
+    tab.className = 'quiz-tab' + (idx===0 ? ' active' : '');
+    tab.textContent = set.title;
+    tab.onclick = () => {
+      state.current = key;
+      d.querySelectorAll('.quiz-tab').forEach(x=>x.classList.remove('active'));
+      d.querySelectorAll('.quiz-set').forEach(x=>x.classList.remove('active'));
+      tab.classList.add('active');
+      d.getElementById('quiz-set-' + key).classList.add('active');
+      updateScore();
+    };
+    tabs.appendChild(tab);
+
+    const wrap = d.createElement('section');
+    wrap.className = 'quiz-set' + (idx===0 ? ' active' : '');
+    wrap.id = 'quiz-set-' + key;
+    wrap.innerHTML = `<div class="card" style="margin-bottom:12px"><h3>${set.title}</h3><p class="small">Content kept aligned to your original quizzes, but now interactive.</p></div>`;
+
+    set.items.forEach((item, i) => {
+      const card = d.createElement('div');
+      card.className = 'q-card';
+      card.dataset.checked = '0';
+      card.dataset.correct = '0';
+      card.innerHTML = `
+        <div class="q-top">
+          <div><div class="q-num">Question ${i+1}</div><div>${item.prompt}</div></div>
+        </div>
+        <input class="answer" type="text" placeholder="Type your answer here">
+        <div class="row">
+          <button class="btn check-btn">Check</button>
+          <button class="btn secondary reveal-btn">Reveal</button>
+        </div>
+        <div class="result"></div>
+        <div class="answer-key" hidden><strong>Answer:</strong> ${item.answer}</div>
+      `;
+      const input = card.querySelector('.answer');
+      const result = card.querySelector('.result');
+      const keybox = card.querySelector('.answer-key');
+      card.querySelector('.check-btn').onclick = () => {
+        const ok = acc(item).includes(norm(input.value));
+        card.dataset.checked = '1';
+        card.dataset.correct = ok ? '1' : '0';
+        result.textContent = ok ? 'Correct' : 'Not quite';
+        result.className = 'result ' + (ok ? 'ok' : 'bad');
+        updateScore();
+      };
+      card.querySelector('.reveal-btn').onclick = () => {
+        keybox.hidden = !keybox.hidden;
+      };
+      input.addEventListener('keydown', (e) => { if(e.key === 'Enter') card.querySelector('.check-btn').click(); });
+      wrap.appendChild(card);
+    });
+    sets.appendChild(wrap);
+  });
+  updateScore();
+}
+</script>
+</body>
+</html>
