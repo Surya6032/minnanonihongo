@@ -1,353 +1,1295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Japanese Study App — Minimal</title>
-<style>
-:root{
-  --bg:#f7f8fb;
-  --panel:#ffffff;
-  --line:#e7eaf0;
-  --text:#1f2937;
-  --muted:#667085;
-  --primary:#461E96;
-  --secondary:#00B4E6;
-  --ok:#00DC8C;
-  --bad:#E6008C;
-  --soft:#f3f5f9;
-  --shadow:0 8px 24px rgba(16,24,40,.06);
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-a{color:inherit}
-.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{font-weight:700;font-size:20px;margin-bottom:4px}
-.brand-sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-.nav-group{margin:18px 0}
-.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 0}
-.nav-btn{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:10px 12px;border-radius:10px;color:var(--text);cursor:pointer;font-size:14px;margin-bottom:6px}
-.nav-btn:hover{background:var(--soft)}
-.nav-btn.active{background:#efeafd;border-color:#d9cdfa;color:var(--primary);font-weight:700}
-.quiz-open{width:100%;border:none;background:var(--primary);color:#fff;padding:12px 14px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
-.main{padding:24px;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.title{font-size:28px;font-weight:700;margin:0}
-.subtitle{font-size:14px;color:var(--muted);margin-top:4px}
-.surface{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
-.view{display:none}
-.view.active{display:block}
-.grid{display:grid;gap:16px}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h3{margin:0 0 12px;font-size:18px}
-.card p, .card li{line-height:1.55}
-.ex{background:var(--soft);padding:10px 12px;border-radius:10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{font-size:12px;border:1px solid var(--line);background:var(--soft);padding:6px 10px;border-radius:999px}
-.chip.done{background:#e8fbf4;border-color:#baf0db;color:#087a55}
-.chip.now{background:#efeafd;border-color:#d9cdfa;color:var(--primary)}
-.hero-card{padding:8px 2px 8px}
-.hero-card h1{margin:0;font-size:34px}
-.hero-card .sub{margin:8px 0 0;color:var(--muted)}
-.quiz-shell{max-width:960px;margin:0 auto;padding:20px}
-.quiz-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
-.quiz-tab{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}
-.quiz-tab.active{background:#efeafd;border-color:#d9cdfa;color:var(--primary);font-weight:700}
-.quiz-set{display:none}
-.quiz-set.active{display:block}
-.q-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.q-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.q-num{font-size:12px;color:var(--muted)}
-.answer{width:100%;margin-top:10px;padding:12px 13px;border:1px solid #d0d5dd;border-radius:10px;font-size:15px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:none;background:var(--primary);color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
-.btn.secondary{background:#fff;color:var(--text);border:1px solid var(--line)}
-.result{margin-top:10px;font-size:14px;font-weight:700}
-.result.ok{color:#087a55}
-.result.bad{color:#b42318}
-.answer-key{margin-top:8px;font-size:14px;color:var(--muted)}
-.scorebar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
-.small{font-size:13px;color:var(--muted)}
-@media (max-width: 900px){
-  .app{grid-template-columns:1fr}
-  .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
-  .grid.two{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japanese Study Dashboard</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --panel-2: #f9f7ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #461E96;
+      --secondary: #00B4E6;
+      --accent: #E6008C;
+      --good: #0f9d58;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --shadow: 0 10px 30px rgba(70,30,150,.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #f7f8fc 0%, #f2f4fb 100%);
+      color: var(--text);
+    }
+    .app {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .topbar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: #f3f0ff;
+      color: var(--primary);
+      border: 1px solid #e8e1ff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246,247,251,.9);
+      backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3, .card h4 { margin-top: 0; }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    @media (max-width: 980px) {
+      .span-8, .span-6, .span-4, .span-3 { grid-column: span 12; }
+    }
+    .metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: #edf0f5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+    }
+    .tiny { font-size: 12px; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .good { color: var(--good); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+    .btn {
+      border: 0;
+      background: var(--primary);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn.secondary { background: var(--secondary); color: #07232d; }
+    .btn.ghost {
+      background: white;
+      color: var(--primary);
+      border: 1px solid #d9cef9;
+    }
+    .btn.warn { background: var(--accent); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 15px;
+      outline: none;
+      background: white;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #fafbff; }
+    .pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f2f4f8;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+    .quiz-box {
+      border: 1px solid #ddd7f6;
+      background: #faf8ff;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .options { display: grid; gap: 10px; margin-top: 12px; }
+    .option-btn {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .flex { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .right { text-align: right; }
+    .scene {
+      background: linear-gradient(180deg, #fff 0%, #f7fafd 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .scene .desk {
+      position: absolute; left: 20%; right: 20%; bottom: 40px;
+      height: 18px; background: #caa472; border-radius: 8px;
+    }
+    .scene .book {
+      position: absolute; width: 70px; height: 20px; background: #735CCC; border-radius: 6px;
+      color: white; font-size: 11px; display: flex; align-items: center; justify-content: center;
+    }
+    .scene .bag {
+      position: absolute; width: 55px; height: 60px; background: #00B4E6; border-radius: 14px 14px 10px 10px;
+      color: white; font-size: 11px; display: flex; align-items: center; justify-content: center;
+    }
+    .scene .station {
+      position: absolute; top: 18px; left: 18px; background: #461E96; color: white; padding: 8px 10px; border-radius: 10px;
+    }
+    .story-line {
+      padding: 8px 0;
+      border-bottom: 1px dashed #e8e8ef;
+    }
+    .kpi {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--panel-2);
+      border: 1px solid #e8e1ff;
+    }
+    .chart-wrap {
+      display: grid;
+      gap: 12px;
+    }
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 60px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .small {
+      font-size: 13px;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="app" id="studyApp">
-  <aside class="sidebar">
-    <div class="brand">日本語 Study App</div>
-    <div class="brand-sub">Minimal review + separate quiz mode</div>
-    <button class="quiz-open" onclick="openQuizWindow()">Open Quiz Mode ↗</button>
-    <div class="nav-group">
-      <div class="nav-label">Study Mode</div>
-      <button class="nav-btn" data-view="home">Home</button><button class="nav-btn" data-view="vocab">語彙 Vocab</button><button class="nav-btn" data-view="particles">助詞 Particles</button><button class="nav-btn" data-view="grammar">文法 Grammar</button><button class="nav-btn" data-view="location">場所 Location</button><button class="nav-btn" data-view="phrases">会話 Phrases</button><button class="nav-btn" data-view="mistakes">よくある間違い</button><button class="nav-btn" data-view="progress">進捗 Progress</button><button class="nav-btn" data-view="daily">毎日の復習 Daily Review</button><button class="nav-btn" data-view="quick">早見表 Quick Reference</button>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <h1>日本語 Study Dashboard</h1>
+      <p>Interactive review app for Minna no Nihongo Chapters 1–10 progress.</p>
     </div>
-  </aside>
-  <main class="main">
-    <div class="topbar">
-      <div>
-        <h1 class="title" id="pageTitle">Home</h1>
-        <div class="subtitle">App-style navigation instead of one long page</div>
-      </div>
+    <div class="chip-row">
+      <div class="chip">Current Level: N5 Beginner</div>
+      <div class="chip">Studied: Chapters 1–10</div>
+      <div class="chip">Focus: Review + Active Recall</div>
     </div>
-    <div class="surface">
-      <section class="view" id="view-home" data-title="Home">
-    <div class="hero-card">
-      <h1>日本語 復習ノート</h1>
-      <p class="sub">N5 Reference, Ch.1–10</p>
-      <div class="chips">
-        <span class="chip done">Ch.1–8 ✓ 100%</span>
-        <span class="chip">Ch.9 · 90%</span>
-        <span class="chip now">Ch.10 · ~45% (今ここ)</span>
-        <span class="chip">Ch.11–25 · 未着手</span>
-      </div>
-    </div>
-    <div class="grid two">
-      <div class="card"><h3>How this app works</h3><ul><li>Use the left navigation to switch topics.</li><li>Open <strong>Quiz Mode</strong> in a separate browser tab for practice.</li><li>Type answers and check them instantly.</li><li>Use <strong>Study Mode</strong> for quick review without the long-scroll layout.</li></ul></div>
-      <div class="card"><h3>Focus now</h3><ul><li>Particles: は / が / に / で</li><li>あります / います</li><li>Location patterns</li><li>Invitations: 〜ませんか / 〜ましょう</li></ul></div>
-    </div>
-    </section><section class="view" id="view-vocab" data-title="語彙 Vocab">
-    <div class="grid two">
-      <div class="card"><h3>People</h3><ul><li>かぞく — family</li><li>ともだち — friend</li><li>つま — wife (my own)</li><li>おくさん — wife (someone else's)</li><li>おかあさん — mother</li><li>おとうさん — father</li><li>かれ — he / boyfriend</li><li>かのじょ — she / girlfriend</li><li>だれ — who</li></ul></div>
-      <div class="card"><h3>Food & Drinks</h3><ul><li>みず — water</li><li>おちゃ — tea</li><li>コーヒー — coffee</li><li>パン — bread</li><li>すし — sushi</li><li>ごはん — rice / meal</li><li>さかな — fish</li><li>にく — meat</li><li>ケーキ — cake</li><li>ぎゅうにゅう — milk</li></ul></div>
-      <div class="card"><h3>Places</h3><ul><li>うち — home</li><li>レストラン — restaurant</li><li>コンビニ — convenience store</li><li>えき — station</li><li>がっこう — school</li><li>だいがく — university</li></ul></div>
-      <div class="card"><h3>Objects / Time / More</h3><ul><li>ほん — book</li><li>でんわ — phone</li><li>かばん — bag</li><li>しゃしん — photo</li><li>きっぷ — ticket</li><li>とけい — watch / clock</li><li>きょう — today</li><li>まいにち — every day</li><li>まいあさ — every morning</li></ul></div>
-    </div>
-    <div class="card"><h3>Adjectives</h3><p>おいしい / きれい / しずか / おもしろい / あたらしい / やすい / やさしい / ゆうめい / いそがしい / おおきい / ちいさい / たかい / たのしい / げんき / すき / きらい / じょうず / へた</p></div>
-    </section><section class="view" id="view-particles" data-title="助詞 Particles">
-    <div class="grid two">
-      <div class="card"><h3>は</h3><p>Topic marker.</p><p class="ex">わたしはコーヒーがすきです。</p></div>
-      <div class="card"><h3>が</h3><p>Subject/specification marker. Used with すき, きらい, わかる, じょうず, へた, あります, います.</p><p class="ex">にほんごがわかります。</p></div>
-      <div class="card"><h3>を</h3><p>Direct object marker.</p><p class="ex">パンをたべます。</p></div>
-      <div class="card"><h3>に</h3><p>Recipient / source / location of existence.</p><p class="ex">ともだちにあげます。うちにつまがいます。</p></div>
-      <div class="card"><h3>へ</h3><p>Direction of movement.</p><p class="ex">えきへいきます。</p></div>
-      <div class="card"><h3>で</h3><p>Location of action.</p><p class="ex">レストランでたべます。</p></div>
-      <div class="card"><h3>と</h3><p>And / with.</p><p class="ex">パンとコーヒー。ともだちといきます。</p></div>
-      <div class="card"><h3>の / も</h3><p>Possession / also.</p><p class="ex">わたしのほん。コーヒーもおねがいします。</p></div>
-    </div>
-    </section><section class="view" id="view-grammar" data-title="文法 Grammar">
-    <div class="grid two">
-      <div class="card"><h3>Core patterns</h3><ul><li>N は N です</li><li>N は N が すきです</li><li>N は N が わかります</li><li>Place で V</li><li>Place へ いきます</li><li>Person に Object を あげます / もらいます</li><li>Place に Object が あります</li><li>Place に Person が います</li></ul></div>
-      <div class="card"><h3>Ch.10 focus</h3><ul><li>THING → あります</li><li>PERSON / ANIMAL → います</li><li>Place に Thing が あります</li><li>Place に Person が います</li><li>Thing は Place に あります</li><li>Person は Place に います</li></ul></div>
-    </div>
-    <div class="card"><h3>Invitations & reasons</h3><ul><li>〜ませんか = invitation</li><li>〜ましょう = let's</li><li>〜から = because</li></ul><p class="ex">おちゃをのみませんか。 はい、いきましょう。 おもしろいですから。</p></div>
-    </section><section class="view" id="view-location" data-title="場所 Location">
-    <div class="card"><h3>Location words</h3><p>ここ / そこ / あそこ / どこ / うえ / した / まえ / うしろ / なか / そと / となり / ちかく / あいだ</p></div>
-    <div class="grid two">
-      <div class="card"><p class="ex">つくえのうえにほんがあります。</p></div>
-      <div class="card"><p class="ex">えきのまえにレストランがあります。</p></div>
-      <div class="card"><p class="ex">かばんのなかにでんわがあります。</p></div>
-      <div class="card"><p class="ex">えきのちかくにだいがくがあります。</p></div>
-    </div>
-    </section><section class="view" id="view-phrases" data-title="会話 Phrases">
-    <div class="card"><ul><li>これはなんですか。</li><li>どこですか。</li><li>〜はどこですか。</li><li>ありがとうございます。</li><li>どういたしまして。</li><li>おねがいします。</li><li>〜をください。</li><li>すみません。</li><li>いっしょにいきませんか。</li><li>はい、いきましょう。</li></ul></div>
-    </section><section class="view" id="view-mistakes" data-title="よくある間違い">
-    <div class="grid two">
-      <div class="card"><h3>Spelling</h3><ul><li>にはん → にほん</li><li>サカー → サッカー</li><li>カーキ → ケーキ</li><li>おいし → おいしい</li><li>たねしみ → たのしい</li></ul></div>
-      <div class="card"><h3>Particles</h3><ul><li>つまがレストランがいます → つまはレストランにいます</li><li>かんじぜんぜんわかりません → かんじがぜんぜんわかりません</li></ul></div>
-    </div>
-    </section><section class="view" id="view-progress" data-title="進捗 Progress">
-    <div class="card"><ul><li>Ch.1–8 — complete</li><li>Ch.9 — strong</li><li>Ch.10 — active focus</li><li>Ch.11–25 — not started</li></ul></div>
-    </section><section class="view" id="view-daily" data-title="毎日の復習 Daily Review">
-    <div class="grid two">
-      <div class="card"><h3>15–20 minute loop</h3><ul><li>5 min Vocabulary</li><li>5 min Particles</li><li>5 min Sentence production</li><li>5 min Reading / listening</li></ul></div>
-      <div class="card"><h3>Daily target</h3><ul><li>1 sentence with あります／います</li><li>1 location sentence</li><li>1 sentence with 〜から or 〜ませんか</li></ul></div>
-    </div>
-    </section><section class="view" id="view-quick" data-title="早見表 Quick Reference">
-    <div class="grid two">
-      <div class="card"><h3>Particles</h3><p>は・が・を・に・へ・で・と・の・も</p></div>
-      <div class="card"><h3>Verbs</h3><p>いきます・たべます・のみます・かいます・のります・あげます・もらいます・わかります・あります・います</p></div>
-      <div class="card"><h3>Adjectives</h3><p>おいしい・きれい・しずか・おもしろい・あたらしい・やすい・やさしい・ゆうめい・おおきい・ちいさい・たのしい・すき・きらい・じょうず・へた</p></div>
-      <div class="card"><h3>Patterns</h3><p>〜がすきです / 〜がわかります / 〜をたべます / 〜へいきます / 〜でたべます / 〜にあります / 〜にいます / 〜ませんか / 〜ましょう / 〜から</p></div>
-    </div>
-    </section>
-    </div>
-  </main>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <section id="dashboard" class="tab-pane active"></section>
+  <section id="cheatsheet" class="tab-pane"></section>
+  <section id="vocabulary" class="tab-pane"></section>
+  <section id="particles" class="tab-pane"></section>
+  <section id="grammar" class="tab-pane"></section>
+  <section id="locations" class="tab-pane"></section>
+  <section id="conversation" class="tab-pane"></section>
+  <section id="reading" class="tab-pane"></section>
+  <section id="listening" class="tab-pane"></section>
+  <section id="quiz" class="tab-pane"></section>
+  <section id="review" class="tab-pane"></section>
+  <section id="progress" class="tab-pane"></section>
 </div>
 
-<template id="quizTemplate">
-  <div class="quiz-shell">
-    <div class="topbar">
-      <div>
-        <h1 class="title">Quiz Mode</h1>
-        <div class="subtitle">Type your answers. Check one by one or score the whole set.</div>
-      </div>
-    </div>
-    <div class="scorebar">
-      <div>
-        <strong id="quizScore">Score: 0 / 0 checked</strong>
-        <div class="small">Exact answers are accepted, with light normalization for punctuation/case.</div>
-      </div>
-      <div class="row">
-        <button class="btn secondary" onclick="resetCurrentQuiz()">Reset Current Set</button>
-        <button class="btn" onclick="gradeCurrentQuiz()">Check All</button>
-      </div>
-    </div>
-    <div class="quiz-tabs" id="quizTabs"></div>
-    <div id="quizSets"></div>
-  </div>
-</template>
-
 <script>
-const STUDY_PAGES = {"home": {"title": "Home", "body": "\n    <div class=\"hero-card\">\n      <h1>日本語 復習ノート</h1>\n      <p class=\"sub\">N5 Reference, Ch.1–10</p>\n      <div class=\"chips\">\n        <span class=\"chip done\">Ch.1–8 ✓ 100%</span>\n        <span class=\"chip\">Ch.9 · 90%</span>\n        <span class=\"chip now\">Ch.10 · ~45% (今ここ)</span>\n        <span class=\"chip\">Ch.11–25 · 未着手</span>\n      </div>\n    </div>\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>How this app works</h3><ul><li>Use the left navigation to switch topics.</li><li>Open <strong>Quiz Mode</strong> in a separate browser tab for practice.</li><li>Type answers and check them instantly.</li><li>Use <strong>Study Mode</strong> for quick review without the long-scroll layout.</li></ul></div>\n      <div class=\"card\"><h3>Focus now</h3><ul><li>Particles: は / が / に / で</li><li>あります / います</li><li>Location patterns</li><li>Invitations: 〜ませんか / 〜ましょう</li></ul></div>\n    </div>\n    "}, "vocab": {"title": "語彙 Vocab", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>People</h3><ul><li>かぞく — family</li><li>ともだち — friend</li><li>つま — wife (my own)</li><li>おくさん — wife (someone else's)</li><li>おかあさん — mother</li><li>おとうさん — father</li><li>かれ — he / boyfriend</li><li>かのじょ — she / girlfriend</li><li>だれ — who</li></ul></div>\n      <div class=\"card\"><h3>Food & Drinks</h3><ul><li>みず — water</li><li>おちゃ — tea</li><li>コーヒー — coffee</li><li>パン — bread</li><li>すし — sushi</li><li>ごはん — rice / meal</li><li>さかな — fish</li><li>にく — meat</li><li>ケーキ — cake</li><li>ぎゅうにゅう — milk</li></ul></div>\n      <div class=\"card\"><h3>Places</h3><ul><li>うち — home</li><li>レストラン — restaurant</li><li>コンビニ — convenience store</li><li>えき — station</li><li>がっこう — school</li><li>だいがく — university</li></ul></div>\n      <div class=\"card\"><h3>Objects / Time / More</h3><ul><li>ほん — book</li><li>でんわ — phone</li><li>かばん — bag</li><li>しゃしん — photo</li><li>きっぷ — ticket</li><li>とけい — watch / clock</li><li>きょう — today</li><li>まいにち — every day</li><li>まいあさ — every morning</li></ul></div>\n    </div>\n    <div class=\"card\"><h3>Adjectives</h3><p>おいしい / きれい / しずか / おもしろい / あたらしい / やすい / やさしい / ゆうめい / いそがしい / おおきい / ちいさい / たかい / たのしい / げんき / すき / きらい / じょうず / へた</p></div>\n    "}, "particles": {"title": "助詞 Particles", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>は</h3><p>Topic marker.</p><p class=\"ex\">わたしはコーヒーがすきです。</p></div>\n      <div class=\"card\"><h3>が</h3><p>Subject/specification marker. Used with すき, きらい, わかる, じょうず, へた, あります, います.</p><p class=\"ex\">にほんごがわかります。</p></div>\n      <div class=\"card\"><h3>を</h3><p>Direct object marker.</p><p class=\"ex\">パンをたべます。</p></div>\n      <div class=\"card\"><h3>に</h3><p>Recipient / source / location of existence.</p><p class=\"ex\">ともだちにあげます。うちにつまがいます。</p></div>\n      <div class=\"card\"><h3>へ</h3><p>Direction of movement.</p><p class=\"ex\">えきへいきます。</p></div>\n      <div class=\"card\"><h3>で</h3><p>Location of action.</p><p class=\"ex\">レストランでたべます。</p></div>\n      <div class=\"card\"><h3>と</h3><p>And / with.</p><p class=\"ex\">パンとコーヒー。ともだちといきます。</p></div>\n      <div class=\"card\"><h3>の / も</h3><p>Possession / also.</p><p class=\"ex\">わたしのほん。コーヒーもおねがいします。</p></div>\n    </div>\n    "}, "grammar": {"title": "文法 Grammar", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>Core patterns</h3><ul><li>N は N です</li><li>N は N が すきです</li><li>N は N が わかります</li><li>Place で V</li><li>Place へ いきます</li><li>Person に Object を あげます / もらいます</li><li>Place に Object が あります</li><li>Place に Person が います</li></ul></div>\n      <div class=\"card\"><h3>Ch.10 focus</h3><ul><li>THING → あります</li><li>PERSON / ANIMAL → います</li><li>Place に Thing が あります</li><li>Place に Person が います</li><li>Thing は Place に あります</li><li>Person は Place に います</li></ul></div>\n    </div>\n    <div class=\"card\"><h3>Invitations & reasons</h3><ul><li>〜ませんか = invitation</li><li>〜ましょう = let's</li><li>〜から = because</li></ul><p class=\"ex\">おちゃをのみませんか。 はい、いきましょう。 おもしろいですから。</p></div>\n    "}, "location": {"title": "場所 Location", "body": "\n    <div class=\"card\"><h3>Location words</h3><p>ここ / そこ / あそこ / どこ / うえ / した / まえ / うしろ / なか / そと / となり / ちかく / あいだ</p></div>\n    <div class=\"grid two\">\n      <div class=\"card\"><p class=\"ex\">つくえのうえにほんがあります。</p></div>\n      <div class=\"card\"><p class=\"ex\">えきのまえにレストランがあります。</p></div>\n      <div class=\"card\"><p class=\"ex\">かばんのなかにでんわがあります。</p></div>\n      <div class=\"card\"><p class=\"ex\">えきのちかくにだいがくがあります。</p></div>\n    </div>\n    "}, "phrases": {"title": "会話 Phrases", "body": "\n    <div class=\"card\"><ul><li>これはなんですか。</li><li>どこですか。</li><li>〜はどこですか。</li><li>ありがとうございます。</li><li>どういたしまして。</li><li>おねがいします。</li><li>〜をください。</li><li>すみません。</li><li>いっしょにいきませんか。</li><li>はい、いきましょう。</li></ul></div>\n    "}, "mistakes": {"title": "よくある間違い", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>Spelling</h3><ul><li>にはん → にほん</li><li>サカー → サッカー</li><li>カーキ → ケーキ</li><li>おいし → おいしい</li><li>たねしみ → たのしい</li></ul></div>\n      <div class=\"card\"><h3>Particles</h3><ul><li>つまがレストランがいます → つまはレストランにいます</li><li>かんじぜんぜんわかりません → かんじがぜんぜんわかりません</li></ul></div>\n    </div>\n    "}, "progress": {"title": "進捗 Progress", "body": "\n    <div class=\"card\"><ul><li>Ch.1–8 — complete</li><li>Ch.9 — strong</li><li>Ch.10 — active focus</li><li>Ch.11–25 — not started</li></ul></div>\n    "}, "daily": {"title": "毎日の復習 Daily Review", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>15–20 minute loop</h3><ul><li>5 min Vocabulary</li><li>5 min Particles</li><li>5 min Sentence production</li><li>5 min Reading / listening</li></ul></div>\n      <div class=\"card\"><h3>Daily target</h3><ul><li>1 sentence with あります／います</li><li>1 location sentence</li><li>1 sentence with 〜から or 〜ませんか</li></ul></div>\n    </div>\n    "}, "quick": {"title": "早見表 Quick Reference", "body": "\n    <div class=\"grid two\">\n      <div class=\"card\"><h3>Particles</h3><p>は・が・を・に・へ・で・と・の・も</p></div>\n      <div class=\"card\"><h3>Verbs</h3><p>いきます・たべます・のみます・かいます・のります・あげます・もらいます・わかります・あります・います</p></div>\n      <div class=\"card\"><h3>Adjectives</h3><p>おいしい・きれい・しずか・おもしろい・あたらしい・やすい・やさしい・ゆうめい・おおきい・ちいさい・たのしい・すき・きらい・じょうず・へた</p></div>\n      <div class=\"card\"><h3>Patterns</h3><p>〜がすきです / 〜がわかります / 〜をたべます / 〜へいきます / 〜でたべます / 〜にあります / 〜にいます / 〜ませんか / 〜ましょう / 〜から</p></div>\n    </div>\n    "}};
-const QUIZ_SETS = {"practice": {"title": "Active Practice", "items": [{"prompt": "かばん", "answer": "bag", "type": "text"}, {"prompt": "えき", "answer": "station", "type": "text"}, {"prompt": "ともだち", "answer": "friend", "type": "text"}, {"prompt": "04 \"buy\" → 日本語", "answer": "かいます", "type": "jp"}, {"prompt": "わたし＿＿コーヒー＿＿すきです。", "answer": "は が", "alts": ["は/が", "は が"], "type": "particles"}, {"prompt": "コンビニ＿＿コーヒー＿＿かいます。", "answer": "で を", "alts": ["で/を", "で を"], "type": "particles"}, {"prompt": "Translate: My wife drinks coffee every morning.", "answer": "つまはまいあさコーヒーをのみます。", "type": "jp"}, {"prompt": "Fix: コーヒーをすきです。", "answer": "コーヒーがすきです。", "type": "jp"}]}, "weekly": {"title": "Weekly Self-Test", "items": [{"prompt": "\"famous\" in Japanese", "answer": "ゆうめい", "type": "jp"}, {"prompt": "きっぷ means", "answer": "ticket", "type": "text"}, {"prompt": "わたし＿えいご＿すこしわかります。", "answer": "は が", "alts": ["は/が", "は が"], "type": "particles"}, {"prompt": "がっこう＿ともだち＿います。", "answer": "に が", "alts": ["に/が", "に が"], "type": "particles"}, {"prompt": "Negative polite of じょうずです", "answer": "じょうずじゃありません", "type": "jp"}, {"prompt": "Complete invite: おちゃを＿＿＿か。", "answer": "のみません", "type": "jp"}, {"prompt": "Translate: I understand a little Japanese.", "answer": "わたしはにほんごがすこしわかります。", "type": "jp"}, {"prompt": "Translate: There is a car in front of the house.", "answer": "うちのまえにくるまがあります。", "type": "jp"}]}, "master": {"title": "Master Quiz", "items": [{"prompt": "でんわ → English", "answer": "phone", "type": "text"}, {"prompt": "\"ticket\" → 日本語", "answer": "きっぷ", "type": "jp"}, {"prompt": "わたし＿がっこう＿いきます。", "answer": "は へ", "alts": ["は/へ", "は へ"], "type": "particles"}, {"prompt": "これはわたし＿かばんです。", "answer": "の", "type": "jp"}, {"prompt": "わたしはにほんご＿すこしわかります。", "answer": "が", "type": "jp"}, {"prompt": "Complete: つくえのうえにほんが＿＿。", "answer": "あります", "type": "jp"}, {"prompt": "Translate: I go to school with my wife.", "answer": "わたしはつまとがっこうへいきます。", "type": "jp"}, {"prompt": "Fix: がっこうでともだちがいます。", "answer": "がっこうにともだちがいます。", "type": "jp"}]}, "final": {"title": "Final Test", "items": [{"prompt": "\"expensive\" → Japanese", "answer": "たかい", "type": "jp"}, {"prompt": "とけい → English", "answer": "watch / clock", "alts": ["watch", "clock", "watch/clock"], "type": "text"}, {"prompt": "わたしは＿にく＿たべません。", "answer": "は を", "alts": ["は/を", "は を"], "type": "particles"}, {"prompt": "うち＿つま＿います。", "answer": "に が", "alts": ["に/が", "に が"], "type": "particles"}, {"prompt": "Complete: かんじが＿＿＿。", "answer": "わかりません", "type": "jp"}, {"prompt": "Translate: There is a watch on the desk.", "answer": "とけいがつくえのうえにあります。", "type": "jp"}, {"prompt": "Fix: コーヒーをすきです。", "answer": "コーヒーがすきです。", "type": "jp"}, {"prompt": "Situation: Invite a friend to drink tea together.", "answer": "いっしょにおちゃをのみませんか。", "type": "jp"}]}};
+const APP_KEY = 'jpStudyDashboard_v1';
+const tabDefs = [
+  ['dashboard','🏠 Dashboard'],
+  ['cheatsheet','📚 Cheat Sheet'],
+  ['vocabulary','🧠 Vocabulary'],
+  ['particles','🈁 Particles'],
+  ['grammar','📖 Grammar'],
+  ['locations','📍 Locations'],
+  ['conversation','💬 Conversations'],
+  ['reading','📕 Reading'],
+  ['listening','🎧 Listening'],
+  ['quiz','📝 Quiz'],
+  ['review','🔄 Review'],
+  ['progress','📊 Progress']
+];
 
-function normalize(s){
+const initialState = {
+  studyToday: {
+    vocabularyReviewed: 0,
+    grammarReviewed: 0,
+    quizScore: '-',
+    readingCompleted: 0,
+    listeningCompleted: 0,
+    studyTimeMin: 0
+  },
+  progress: {
+    chapters: {
+      1:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      2:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      3:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      4:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      5:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      6:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      7:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      8:{grammar:100,vocabulary:100,reading:100,listening:100,production:100,quiz:100},
+      9:{grammar:90,vocabulary:90,reading:85,listening:70,production:85,quiz:84},
+      10:{grammar:45,vocabulary:60,reading:40,listening:30,production:45,quiz:44},
+      11:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      12:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      13:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      14:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      15:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      16:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      17:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      18:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      19:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      20:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      21:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      22:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      23:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      24:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0},
+      25:{grammar:0,vocabulary:0,reading:0,listening:0,production:0,quiz:0}
+    },
+    weakAreas: ['に vs で', 'あります vs います', 'が with わかります', 'spelling: おいしい'],
+    commonMistakes: {
+      'おいしです': {correct:'おいしいです', type:'grammar'},
+      'たねしみ': {correct:'たのしい', type:'spelling'},
+      'サカー': {correct:'サッカー', type:'spelling'},
+      'カーキ': {correct:'ケーキ', type:'vocabulary'},
+      'にはん': {correct:'にほん', type:'spelling'},
+      'つまはレストランがいます': {correct:'つまはレストランにいます', type:'particle'},
+      'かんじぜんぜんわかりません': {correct:'かんじがぜんぜんわかりません', type:'particle'}
+    },
+    history: []
+  },
+  sessionStart: Date.now()
+};
+
+let state = loadState();
+let currentQuiz = null;
+let currentReading = null;
+let currentListening = null;
+let currentConversation = null;
+let currentReview = null;
+let currentLocationScene = null;
+
+const vocabData = {
+  'People': [
+    ['かぞく','kazoku','family','わたしのかぞくはにほんにいます。'],
+    ['ともだち','tomodachi','friend','ともだちとレストランへいきます。'],
+    ['つま','tsuma','wife','わたしのつまはコーヒーがすきです。'],
+    ['おかあさん','okaasan','mother','おかあさんはげんきです。'],
+    ['おとうさん','otousan','father','おとうさんはうちにいます。'],
+    ['おくさん','okusan','someone else’s wife','たなかさんのおくさんはやさしいです。'],
+    ['かれ','kare','he / boyfriend','かれはだいがくせいです。'],
+    ['かのじょ','kanojo','she / girlfriend','かのじょはにくがきらいです。'],
+    ['だれ','dare','who','あのひとはだれですか。']
+  ],
+  'Food & Drinks': [
+    ['みず','mizu','water','みずをのみます。'],
+    ['おちゃ','ocha','tea','おちゃをのみませんか。'],
+    ['コーヒー','koohii','coffee','わたしはコーヒーがすきです。'],
+    ['パン','pan','bread','あさ、パンをたべます。'],
+    ['ごはん','gohan','meal / rice','レストランでごはんをたべます。'],
+    ['さかな','sakana','fish','さかなをたべます。'],
+    ['にく','niku','meat','にくはおいしいです。'],
+    ['ケーキ','keeki','cake','ケーキをかいました。'],
+    ['ぎゅうにゅう','gyuunyuu','milk','ぎゅうにゅうをのみます。'],
+    ['たまご','tamago','egg','たまごをかいます。'],
+    ['りんご','ringo','apple','りんごをたべます。'],
+    ['ジュース','juusu','juice','ジュースをのみます。'],
+    ['のみもの','nomimono','drink','のみものをかいます。']
+  ],
+  'Places': [
+    ['うち','uchi','home','うちへかえります。'],
+    ['レストラン','resutoran','restaurant','レストランでごはんをたべます。'],
+    ['コンビニ','konbini','convenience store','コンビニへいきます。'],
+    ['えき','eki','station','えきのまえでともだちにあいます。'],
+    ['がっこう','gakkou','school','がっこうでべんきょうします。'],
+    ['だいがく','daigaku','university','だいがくへいきます。']
+  ],
+  'Objects': [
+    ['ほん','hon','book','ほんはつくえのうえにあります。'],
+    ['でんわ','denwa','telephone','でんわはどこですか。'],
+    ['かばん','kaban','bag','かばんのなかにほんがあります。'],
+    ['しゃしん','shashin','photo','しゃしんをみます。'],
+    ['プレゼント','purezento','present','ともだちにプレゼントをあげます。'],
+    ['きっぷ','kippu','ticket','きっぷをかいます。'],
+    ['はな','hana','flower','はなをあげます。'],
+    ['とけい','tokei','watch / clock','とけいはつくえのしたにあります。'],
+    ['え','e','picture','きれいなえですね。'],
+    ['くるま','kuruma','car','くるまでいきます。']
+  ],
+  'Adjectives': [
+    ['おいしい','oishii','delicious','このパンはおいしいです。'],
+    ['きれい','kirei','clean / beautiful','このまちはきれいです。'],
+    ['しずか','shizuka','quiet','ここはしずかです。'],
+    ['おもしろい','omoshiroi','interesting','このほんはおもしろいです。'],
+    ['あたらしい','atarashii','new','あたらしいかばんです。'],
+    ['やすい','yasui','cheap','このケーキはやすいです。'],
+    ['やさしい','yasashii','kind / easy','せんせいはやさしいです。'],
+    ['ゆうめい','yuumei','famous','このレストランはゆうめいです。'],
+    ['いそがしい','isogashii','busy','きょうはいそがしいです。'],
+    ['おおきい','ookii','big','おおきいくるまですね。'],
+    ['ちいさい','chiisai','small','ちいさいはなをかいました。'],
+    ['あかい','akai','red','あかいかばんです。'],
+    ['あおい','aoi','blue','あおいくるまがあります。'],
+    ['たかい','takai','expensive / high','このほんはたかいです。'],
+    ['あまい','amai','sweet','このケーキはあまいです。'],
+    ['たのしい','tanoshii','fun','にほんごはたのしいです。'],
+    ['げんき','genki','well / healthy','わたしはげんきです。'],
+    ['すき','suki','liked','コーヒーがすきです。'],
+    ['きらい','kirai','disliked','さかながきらいです。'],
+    ['じょうず','jouzu','skilled','つまはにほんごがじょうずです。'],
+    ['へた','heta','unskilled','わたしはえがへたです。']
+  ],
+  'Verbs': [
+    ['いきます','ikimasu','go','コンビニへいきます。'],
+    ['たべます','tabemasu','eat','パンをたべます。'],
+    ['のみます','nomimasu','drink','コーヒーをのみます。'],
+    ['かいます','kaimasu','buy','きっぷをかいます。'],
+    ['のります','norimasu','ride','でんしゃにのります。'],
+    ['あげます','agemasu','give','ともだちにはなをあげます。'],
+    ['もらいます','moraimasu','receive','ともだちにプレゼントをもらいます。'],
+    ['みます','mimasu','see / watch','しゃしんをみます。'],
+    ['わかります','wakarimasu','understand','かんじがわかります。'],
+    ['べんきょうします','benkyoushimasu','study','がっこうでべんきょうします。'],
+    ['かえります','kaerimasu','return','うちへかえります。'],
+    ['あります','arimasu','there is / have (things)','つくえのうえにほんがあります。'],
+    ['います','imasu','there is (people/animals)','レストランにつまがいます。']
+  ]
+};
+
+const particleData = [
+  {p:'は', meaning:'topic marker', use:'Marks what the sentence is about.', example:'わたしはがくせいです。', mistake:'Using は where が is needed with すき / わかります.'},
+  {p:'が', meaning:'subject marker', use:'Marks the thing that is liked, disliked, understood, or exists.', example:'コーヒーがすきです。', mistake:'わたしはコーヒーはすきです ✕ in basic pattern.'},
+  {p:'を', meaning:'object marker', use:'Marks the direct object of an action.', example:'パンをたべます。', mistake:'パンがたべます ✕'},
+  {p:'に', meaning:'destination / time / existence target / indirect object', use:'Used with people/places for existence, giving/receiving, destinations.', example:'レストランにつまがいます。', mistake:'レストランでつまがいます ✕ for existence.'},
+  {p:'へ', meaning:'toward / to', use:'Used for direction of movement.', example:'コンビニへいきます。', mistake:'Using へ for location of action.'},
+  {p:'で', meaning:'at / in (place of action)', use:'Marks where an action happens.', example:'レストランでごはんをたべます。', mistake:'レストランにごはんをたべます ✕'},
+  {p:'と', meaning:'with / and', use:'Used for companionship or noun listing.', example:'ともだちといきます。', mistake:'Using に for “with a friend.”'},
+  {p:'の', meaning:'of / possession', use:'Links nouns or shows possession.', example:'わたしのかばん', mistake:'わたしかばん ✕'},
+  {p:'も', meaning:'also', use:'Adds “also / too.”', example:'わたしもコーヒーがすきです。', mistake:'Overusing も when introducing a new topic.'}
+];
+
+const cheatData = [
+  ['Basic Sentence Structure','N は N です','X is Y.','わたしはがくせいです。'],
+  ['Likes','N は N が すきです','X likes Y.','わたしはコーヒーがすきです。'],
+  ['Dislikes','N は N が きらいです','X dislikes Y.','つまはさかながきらいです。'],
+  ['Understanding','N は N が わかります','X understands Y.','わたしはひらがながわかります。'],
+  ['Skill','N は N が じょうずです / へたです','good/bad at','かれはにほんごがじょうずです。'],
+  ['Actions','N を たべます / のみます / かいます','eat / drink / buy','パンをたべます。'],
+  ['Movement','Place へ いきます','go to place','えきへいきます。'],
+  ['Action Location','Place で V','do an action at place','レストランでたべます。'],
+  ['Giving','Person に Object を あげます','give to person','ともだちにはなをあげます。'],
+  ['Receiving','Person に Object を もらいます','receive from person','ともだちにプレゼントをもらいます。'],
+  ['Existence','Place に Thing が あります / Person が います','there is / are','つくえのうえにほんがあります。'],
+  ['Possession','A の B','A’s B / B of A','わたしのかばん'],
+  ['Connecting','そして / それから','and / after that','パンをたべます。そしてコーヒーをのみます。'],
+  ['Reason','〜から','because','コーヒーがすきですから、のみます。'],
+  ['Invitations','〜ませんか / 〜ましょう','won’t you / let’s','おちゃをのみませんか。']
+];
+
+const grammarByChapter = {
+  1:[
+    {pattern:'N は N です', meaning:'A is B', use:'Basic identification sentence.', examples:['わたしはスーリヤです。','わたしはがくせいです。'], mistake:'Dropping は or confusing topic with object.'},
+    {pattern:'N は N じゃありません', meaning:'A is not B', use:'Negative copula.', examples:['わたしはせんせいじゃありません。'], mistake:'Using ではありません is fine, but keep style consistent.'}
+  ],
+  2:[
+    {pattern:'これ / それ / あれ', meaning:'this / that / that over there', use:'Pointing to things.', examples:['これはほんです。'], mistake:'Using for people.'}
+  ],
+  3:[
+    {pattern:'ここ / そこ / あそこ', meaning:'here / there / over there', use:'Place reference.', examples:['えきはあそこです。'], mistake:'Mixing with これ / それ / あれ.'}
+  ],
+  4:[
+    {pattern:'Time に V', meaning:'do at time', use:'Specific times with に.', examples:['ろくじにおきます。'], mistake:'Using に with every vague time word.'}
+  ],
+  5:[
+    {pattern:'Place へ いきます / きます / かえります', meaning:'go / come / return', use:'Movement.', examples:['うちへかえります。'], mistake:'Confusing に and へ. Both can work for destination, but へ emphasizes direction.'},
+    {pattern:'Person と V', meaning:'do with someone', use:'Companions.', examples:['ともだちとレストランへいきます。'], mistake:'Using に instead of と for “with”.'}
+  ],
+  6:[
+    {pattern:'Object を V', meaning:'verb object', use:'Direct object.', examples:['パンをたべます。','コーヒーをのみます。'], mistake:'Using が for direct object in these basic sentences.'}
+  ],
+  7:[
+    {pattern:'Person に Object を あげます / もらいます', meaning:'give / receive', use:'Giving and receiving.', examples:['ともだちにプレゼントをあげます。','ともだちにプレゼントをもらいます。'], mistake:'Confusing giver/receiver direction.'}
+  ],
+  8:[
+    {pattern:'Adjective + N / N は Adj です', meaning:'describe nouns', use:'Describing things and places.', examples:['おいしいパン','このパンはおいしいです。'], mistake:'おいしです ✕ → おいしいです ✓'}
+  ],
+  9:[
+    {pattern:'N は N が すきです / きらいです / じょうずです / へたです / わかります', meaning:'likes / dislikes / skill / understand', use:'Special predicates that usually take が.', examples:['わたしはコーヒーがすきです。','かんじがわかりません。'], mistake:'Using を instead of が.'}
+  ],
+  10:[
+    {pattern:'Place に Thing が あります / Person が います', meaning:'there is / are', use:'Existence of things vs people.', examples:['つくえのうえにほんがあります。','レストランにつまがいます。'], mistake:'つまはレストランがいます ✕ → レストランにいます ✓'},
+    {pattern:'N の うえ / した / まえ / うしろ / なか / そと / となり / ちかく / あいだ', meaning:'location expressions', use:'Describe where something is.', examples:['かばんのなかにほんがあります。'], mistake:'Forgetting の before the location noun.'}
+  ],
+  11:[{pattern:'🔒 Not learned yet', meaning:'Future chapter', use:'Locked', examples:['Not unlocked'], mistake:'Do not study yet unless intentionally previewing.'}]
+};
+
+const readingPassages = [
+  {
+    title:'あさのコンビニ',
+    chapter: '1–10 Review',
+    text:[
+      'けさ、わたしはコンビニへいきました。',
+      'コンビニでパンとコーヒーをかいました。',
+      'てんいんさんはやさしいです。',
+      'うちへかえって、パンをたべました。',
+      'コーヒーはとてもおいしいです。',
+      'それから、にほんごをべんきょうしました。'
+    ],
+    questions:[
+      {type:'mc', q:'Where did the speaker go?', options:['Restaurant','Station','Convenience store','School'], answer:'Convenience store', explain:'コンビニへいきました means “went to a convenience store.”'},
+      {type:'text', q:'Translate パンとコーヒーをかいました。', acceptable:['bought bread and coffee','i bought bread and coffee'], explain:'を marks the object; かいました = bought.'},
+      {type:'text-jp', q:'What did the speaker study after eating? Answer in Japanese.', acceptable:['にほんご','にほんごをべんきょうしました'], explain:'The last sentence says それから、にほんごをべんきょうしました。'}
+    ]
+  },
+  {
+    title:'つまはどこですか',
+    chapter:'9–10 Review',
+    text:[
+      'わたしのつまはコーヒーがすきです。',
+      'きょう、つまはレストランにいます。',
+      'レストランでぎゅうにゅうはのみません。',
+      'でも、コーヒーをのみます。',
+      'つまはさかながきらいです。',
+      'ケーキはすきです。'
+    ],
+    questions:[
+      {type:'mc', q:'Which drink does the wife like?', options:['Water','Milk','Coffee','Tea'], answer:'Coffee', explain:'The passage says つまはコーヒーがすきです。'},
+      {type:'text', q:'Why is レストランにいます correct, not レストランでいます?', acceptable:['because に marks existence location for people','に marks where a person exists'], explain:'います uses に for where someone is. で is for where an action happens.'}
+    ]
+  }
+];
+
+const listeningItems = [
+  {
+    title:'Restaurant Order',
+    transcript:'レストランでパンとコーヒーをおねがいします。',
+    meaning:'At the restaurant: Bread and coffee, please.',
+    questions:[
+      {type:'mc', q:'Where is the speaker?', options:['At home','At a restaurant','At a station','At school'], answer:'At a restaurant', explain:'The dialogue starts with レストランで.'},
+      {type:'text', q:'What two items were requested?', acceptable:['bread and coffee','パンとコーヒー'], explain:'パン and コーヒー are the requested items.'}
+    ]
+  },
+  {
+    title:'Station Direction',
+    transcript:'すみません。きっぷうりばはどこですか。えきのまえです。',
+    meaning:'Excuse me. Where is the ticket counter? It is in front of the station.',
+    questions:[
+      {type:'mc', q:'What is being asked about?', options:['Restaurant','Ticket counter','Friend','Coffee'], answer:'Ticket counter', explain:'きっぷうりば means ticket counter.'},
+      {type:'text-jp', q:'Answer in Japanese: Where is it?', acceptable:['えきのまえです','駅の前です'], explain:'The reply is えきのまえです。'}
+    ]
+  }
+];
+
+const conversationScenarios = [
+  {
+    name:'Convenience Store',
+    steps:[
+      {npc:'いらっしゃいませ。', q:'You want to buy bread and coffee. What do you say?', acceptable:['パンとコーヒーをください','パンとコーヒーをおねがいします'], explain:'Either is natural in a store. ください is direct. おねがいします is polite and common.'},
+      {npc:'はい。ほかにありますか。', q:'Say: “That is all.”', acceptable:['それだけです','だいじょうぶです'], explain:'それだけです directly means “That is all.”'}
+    ]
+  },
+  {
+    name:'Restaurant',
+    steps:[
+      {npc:'なにをのみますか。', q:'Answer that you drink water.', acceptable:['みずをのみます','みずです'], explain:'みずをのみます is a full sentence and best for practice.'},
+      {npc:'なにをたべますか。', q:'Say that you eat fish.', acceptable:['さかなをたべます'], explain:'Use を with the direct object.'}
+    ]
+  },
+  {
+    name:'Train Station',
+    steps:[
+      {npc:'すみません。', q:'Ask: “Where is the station?” in Japanese.', acceptable:['えきはどこですか'], explain:'Simple and natural beginner question.'},
+      {npc:'あそこです。', q:'Respond: “Thank you.”', acceptable:['ありがとうございます','ありがとう'], explain:'ありがとうございます is more polite.'}
+    ]
+  },
+  {
+    name:'Meeting a Friend',
+    steps:[
+      {npc:'どこへいきますか。', q:'Say: “I am going to the convenience store.”', acceptable:['コンビニへいきます','コンビニにいきます'], explain:'Both へ and に are acceptable for destination here.'},
+      {npc:'だれといきますか。', q:'Say: “I am going with my friend.”', acceptable:['ともだちといきます','わたしはともだちといきます'], explain:'Use と for companion.'}
+    ]
+  },
+  {
+    name:'Talking About Wife',
+    steps:[
+      {npc:'つまはなにがすきですか。', q:'Say: “My wife likes coffee.”', acceptable:['つまはコーヒーがすきです','わたしのつまはコーヒーがすきです'], explain:'Use が with すき.'},
+      {npc:'つまはどこですか。', q:'Say: “My wife is at the restaurant.”', acceptable:['つまはレストランにいます','わたしのつまはレストランにいます'], explain:'Use に with います.'}
+    ]
+  },
+  {
+    name:'At Home',
+    steps:[
+      {npc:'ほんはどこですか。', q:'Say: “The book is on the desk.”', acceptable:['ほんはつくえのうえにあります'], explain:'Thing existence uses あります and に.'},
+      {npc:'かばんはどこですか。', q:'Say: “It is inside the house.”', acceptable:['うちのなかにあります','かばんはうちのなかにあります'], explain:'なか needs の before it.'}
+    ]
+  },
+  {
+    name:'Giving a Present',
+    steps:[
+      {npc:'だれにプレゼントをあげますか。', q:'Say: “I give a present to my friend.”', acceptable:['ともだちにプレゼントをあげます'], explain:'Use に for the receiver.'},
+      {npc:'だれにプレゼントをもらいましたか。', q:'Say: “I received a present from my friend.”', acceptable:['ともだちにプレゼントをもらいました','ともだちにプレゼントをもらいます'], explain:'Past or non-past can both be accepted depending on exercise framing; the key is に + もらいます.'}
+    ]
+  }
+];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(APP_KEY);
+    if (!raw) return structuredClone(initialState);
+    return Object.assign(structuredClone(initialState), JSON.parse(raw));
+  } catch (e) {
+    return structuredClone(initialState);
+  }
+}
+function saveState() {
+  state.studyToday.studyTimeMin = Math.floor((Date.now() - state.sessionStart)/60000);
+  localStorage.setItem(APP_KEY, JSON.stringify(state));
+  renderDashboard();
+  renderProgress();
+}
+function normalizeJP(s) {
   return (s || '')
-    .toString()
     .trim()
-    .toLowerCase()
-    .replace(/[。．\.!,]/g,'')
-    .replace(/\s+/g,' ');
+    .replace(/[。、.,!?！？]/g,'')
+    .replace(/\s+/g,'')
+    .toLowerCase();
 }
-
-function acceptedAnswers(item){
-  const arr = [item.answer].concat(item.alts || []);
-  return arr.map(normalize);
+function overallChapterPercent(ch) {
+  const vals = Object.values(ch);
+  return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
 }
-
-function setActiveView(key){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  const view = document.getElementById('view-' + key);
-  if(view){
-    view.classList.add('active');
-    document.getElementById('pageTitle').textContent = view.dataset.title || key;
-    const btn = document.querySelector('.nav-btn[data-view="' + key + '"]');
-    if(btn) btn.classList.add('active');
-  }
+function overallProgress() {
+  const chapters = state.progress.chapters;
+  const all = Object.values(chapters).map(overallChapterPercent);
+  return Math.round(all.reduce((a,b)=>a+b,0)/all.length);
 }
-
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => setActiveView(btn.dataset.view));
-});
-setActiveView('home');
-
-let quizWin = null;
-function openQuizWindow(){
-  quizWin = window.open('', '_blank');
-  if(!quizWin){
-    alert('Pop-up blocked. Please allow pop-ups for this page.');
-    return;
-  }
-  const style = document.querySelector('style').outerHTML;
-  quizWin.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Quiz Mode</title>${style}</head><body style="background:var(--bg)"><div id="quizRoot"></div></body></html>`);
-  quizWin.document.close();
-  const root = quizWin.document.getElementById('quizRoot');
-  root.innerHTML = document.getElementById('quizTemplate').innerHTML;
-  quizWin.QUIZ_SETS = QUIZ_SETS;
-  quizWin.normalize = null;
-  injectQuizApp(quizWin);
-}
-
-function injectQuizApp(targetWin){
-  const d = targetWin.document;
-  const tabs = d.getElementById('quizTabs');
-  const sets = d.getElementById('quizSets');
-  const state = { current:'practice' };
-  targetWin.__quizState = state;
-
-  function norm(s){
-    return (s || '').toString().trim().toLowerCase().replace(/[。．\.!,]/g,'').replace(/\s+/g,' ');
-  }
-  function acc(item){
-    return [item.answer].concat(item.alts || []).map(norm);
-  }
-  function updateScore(){
-    const active = d.querySelector('.quiz-set.active');
-    if(!active) return;
-    const cards = [...active.querySelectorAll('.q-card')];
-    let checked = 0, correct = 0;
-    cards.forEach(card => {
-      if(card.dataset.checked === '1') checked += 1;
-      if(card.dataset.correct === '1') correct += 1;
-    });
-    d.getElementById('quizScore').textContent = `Score: ${correct} / ${checked} checked`;
-  }
-  targetWin.gradeCurrentQuiz = function(){
-    const active = d.querySelector('.quiz-set.active');
-    if(!active) return;
-    active.querySelectorAll('.check-btn').forEach(btn => btn.click());
-    updateScore();
-  }
-  targetWin.resetCurrentQuiz = function(){
-    const active = d.querySelector('.quiz-set.active');
-    if(!active) return;
-    active.querySelectorAll('.q-card').forEach(card => {
-      card.dataset.checked = '0';
-      card.dataset.correct = '0';
-      const input = card.querySelector('.answer');
-      if(input) input.value = '';
-      const result = card.querySelector('.result');
-      if(result) { result.textContent = ''; result.className = 'result'; }
-      const key = card.querySelector('.answer-key');
-      if(key) key.hidden = true;
-    });
-    updateScore();
-  }
-
-  Object.entries(targetWin.QUIZ_SETS).forEach(([key,set], idx) => {
-    const tab = d.createElement('button');
-    tab.className = 'quiz-tab' + (idx===0 ? ' active' : '');
-    tab.textContent = set.title;
-    tab.onclick = () => {
-      state.current = key;
-      d.querySelectorAll('.quiz-tab').forEach(x=>x.classList.remove('active'));
-      d.querySelectorAll('.quiz-set').forEach(x=>x.classList.remove('active'));
-      tab.classList.add('active');
-      d.getElementById('quiz-set-' + key).classList.add('active');
-      updateScore();
+function createTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  tabDefs.forEach(([id,label], idx) => {
+    const b = document.createElement('button');
+    b.className = 'tab-btn' + (idx===0 ? ' active' : '');
+    b.textContent = label;
+    b.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
     };
-    tabs.appendChild(tab);
-
-    const wrap = d.createElement('section');
-    wrap.className = 'quiz-set' + (idx===0 ? ' active' : '');
-    wrap.id = 'quiz-set-' + key;
-    wrap.innerHTML = `<div class="card" style="margin-bottom:12px"><h3>${set.title}</h3><p class="small">Content kept aligned to your original quizzes, but now interactive.</p></div>`;
-
-    set.items.forEach((item, i) => {
-      const card = d.createElement('div');
-      card.className = 'q-card';
-      card.dataset.checked = '0';
-      card.dataset.correct = '0';
-      card.innerHTML = `
-        <div class="q-top">
-          <div><div class="q-num">Question ${i+1}</div><div>${item.prompt}</div></div>
-        </div>
-        <input class="answer" type="text" placeholder="Type your answer here">
-        <div class="row">
-          <button class="btn check-btn">Check</button>
-          <button class="btn secondary reveal-btn">Reveal</button>
-        </div>
-        <div class="result"></div>
-        <div class="answer-key" hidden><strong>Answer:</strong> ${item.answer}</div>
-      `;
-      const input = card.querySelector('.answer');
-      const result = card.querySelector('.result');
-      const keybox = card.querySelector('.answer-key');
-      card.querySelector('.check-btn').onclick = () => {
-        const ok = acc(item).includes(norm(input.value));
-        card.dataset.checked = '1';
-        card.dataset.correct = ok ? '1' : '0';
-        result.textContent = ok ? 'Correct' : 'Not quite';
-        result.className = 'result ' + (ok ? 'ok' : 'bad');
-        updateScore();
-      };
-      card.querySelector('.reveal-btn').onclick = () => {
-        keybox.hidden = !keybox.hidden;
-      };
-      input.addEventListener('keydown', (e) => { if(e.key === 'Enter') card.querySelector('.check-btn').click(); });
-      wrap.appendChild(card);
-    });
-    sets.appendChild(wrap);
+    tabs.appendChild(b);
   });
-  updateScore();
 }
+function barHTML(p){ return `<div class="progress"><div class="bar" style="width:${p}%"></div></div>`; }
+
+function renderDashboard() {
+  const el = document.getElementById('dashboard');
+  const chapterRows = Object.entries(state.progress.chapters).map(([ch,data]) => {
+    const p = overallChapterPercent(data);
+    return `<div class="chapter-row"><div>Chapter ${ch}</div>${barHTML(p)}<div class="right">${p}%</div></div>`;
+  }).join('');
+  const nextRec = getRecommendations();
+  el.innerHTML = `
+    <div class="grid">
+      <div class="card span-8">
+        <h2>Current Progress</h2>
+        <div class="metric"><strong>Overall Progress</strong><strong>${overallProgress()}%</strong></div>
+        ${barHTML(overallProgress())}
+        <div style="margin-top:16px">${chapterRows}</div>
+      </div>
+      <div class="card span-4">
+        <h2>Today’s Study</h2>
+        <div class="kpi"><strong>Vocabulary reviewed</strong><div>${state.studyToday.vocabularyReviewed}</div></div>
+        <div style="height:10px"></div>
+        <div class="kpi"><strong>Grammar reviewed</strong><div>${state.studyToday.grammarReviewed}</div></div>
+        <div style="height:10px"></div>
+        <div class="kpi"><strong>Quiz score</strong><div>${state.studyToday.quizScore}</div></div>
+        <div style="height:10px"></div>
+        <div class="kpi"><strong>Reading completed</strong><div>${state.studyToday.readingCompleted}</div></div>
+        <div style="height:10px"></div>
+        <div class="kpi"><strong>Listening completed</strong><div>${state.studyToday.listeningCompleted}</div></div>
+        <div style="height:10px"></div>
+        <div class="kpi"><strong>Study time</strong><div>${state.studyToday.studyTimeMin} min</div></div>
+        <p class="tiny" style="margin-top:10px">Progress is saved in your browser if local storage is available.</p>
+      </div>
+      <div class="card span-12">
+        <h2>🎯 Next Recommended Study</h2>
+        <ol>
+          <li><strong>Review:</strong> ${nextRec.review}</li>
+          <li><strong>Practice:</strong> ${nextRec.practice}</li>
+          <li><strong>Learn next:</strong> ${nextRec.learn}</li>
+        </ol>
+        <p class="muted small">Advancement should come from grammar + vocabulary + production + reading + listening + quiz performance, not from recognition alone.</p>
+      </div>
+    </div>
+  `;
+}
+function getRecommendations() {
+  const weak = state.progress.weakAreas || [];
+  const ch9 = overallChapterPercent(state.progress.chapters[9]);
+  const ch10 = overallChapterPercent(state.progress.chapters[10]);
+  return {
+    review: weak.slice(0,2).join(' and ') || 'particle contrasts and location expressions',
+    practice: ch10 < 60 ? 'Chapter 10 existence sentences, locations, and free writing with あります / います' : 'mixed production and listening review',
+    learn: ch10 >= 75 && ch9 >= 85 ? 'Begin the next Minna no Nihongo chapter after a mastery check.' : 'Do not advance yet — finish Chapter 10 core grammar and listening first.'
+  };
+}
+
+function renderCheatSheet() {
+  const el = document.getElementById('cheatsheet');
+  el.innerHTML = `<div class="card span-12"><h2>Cheat Sheet</h2>${cheatData.map(item => `
+    <details>
+      <summary>${item[0]}</summary>
+      <p><strong>Pattern:</strong> ${item[1]}</p>
+      <p><strong>Meaning:</strong> ${item[2]}</p>
+      <p><strong>Example:</strong> ${item[3]}</p>
+    </details>`).join('')}</div>`;
+}
+
+function renderVocabulary() {
+  const el = document.getElementById('vocabulary');
+  let html = '<div class="grid">';
+  Object.entries(vocabData).forEach(([cat,items]) => {
+    html += `<div class="card span-12"><h2>${cat}</h2><table><thead><tr><th>Japanese</th><th>Reading</th><th>English</th><th>Example</th><th>Practice</th></tr></thead><tbody>`;
+    items.forEach((v,idx) => {
+      html += `<tr><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td><button class="btn ghost" onclick="practiceVocab('${cat}',${idx})">Practice</button></td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+  });
+  html += `<div class="card span-12" id="vocabPracticeBox"><h3>Vocabulary Practice</h3><p class="muted">Click a Practice button to generate a question.</p></div></div>`;
+  el.innerHTML = html;
+}
+window.practiceVocab = function(cat, idx) {
+  const item = vocabData[cat][idx];
+  const prompts = [
+    {q:`What does ${item[0]} mean in English?`, a:[item[2].toLowerCase()], why:'Recall the core meaning of the word.'},
+    {q:`Type a simple Japanese sentence using ${item[0]}.`, a:[normalizeJP(item[3])], why:'Use the vocabulary in a grammatical beginner sentence.'},
+    {q:`What is the reading of ${item[0]}?`, a:[item[1].toLowerCase()], why:'Match the Japanese word with its reading.'}
+  ];
+  const p = prompts[Math.floor(Math.random()*prompts.length)];
+  const box = document.getElementById('vocabPracticeBox');
+  box.innerHTML = `<h3>Vocabulary Practice</h3>
+    <p><strong>Word:</strong> ${item[0]}</p>
+    <p><strong>Question:</strong> ${p.q}</p>
+    <input id="vocabAnswer" placeholder="Type your answer" />
+    <div class="btn-row" style="margin-top:12px"><button class="btn" onclick="submitVocabPractice(${JSON.stringify(p.a).replace(/"/g,'&quot;')}, '${p.why.replace(/'/g,"&#39;")}')">Submit</button></div>
+    <div id="vocabFeedback"></div>`;
+};
+window.submitVocabPractice = function(answers, why) {
+  const user = document.getElementById('vocabAnswer').value;
+  const norm = normalizeJP(user);
+  const ok = answers.some(a => norm === normalizeJP(a));
+  state.studyToday.vocabularyReviewed += 1;
+  saveState();
+  document.getElementById('vocabFeedback').innerHTML = `<div class="feedback ${ok?'good':'bad'}"><strong>${ok?'🟢 Correct!':'🔴 Not quite.'}</strong><br>Accepted answer(s): ${answers.join(' / ')}<br>${ok?'Nice work.':'Why: ' + why}</div>`;
+}
+
+function renderParticles() {
+  const el = document.getElementById('particles');
+  el.innerHTML = `<div class="grid">
+    <div class="card span-6">
+      <h2>Particle Reference</h2>
+      ${particleData.map(x => `<details><summary>${x.p}</summary><p><strong>Meaning:</strong> ${x.meaning}</p><p><strong>When to use:</strong> ${x.use}</p><p><strong>Example:</strong> ${x.example}</p><p><strong>Common mistake:</strong> ${x.mistake}</p></details>`).join('')}
+    </div>
+    <div class="card span-6">
+      <h2>Choose the Correct Particle</h2>
+      <div id="particleExercise"></div>
+      <div class="btn-row"><button class="btn" onclick="newParticleExercise()">New Exercise</button></div>
+    </div>
+  </div>`;
+  newParticleExercise();
+}
+const particleExercises = [
+  {q:'わたし___コーヒー___すきです。', options:['は / が','が / を','は / を','も / に'], answer:'は / が', why:'The topic is わたしは, and the thing liked is marked by が.'},
+  {q:'レストラン___ごはんをたべます。', options:['に','で','へ','が'], answer:'で', why:'Actions happen at a place with で.'},
+  {q:'レストラン___つまがいます。', options:['で','を','に','へ'], answer:'に', why:'Existence of a person at a place uses に + います.'},
+  {q:'コンビニ___いきます。', options:['へ','で','が','を'], answer:'へ', why:'Destination/direction uses へ. に is also possible, but this item targets へ.'},
+  {q:'ともだち___プレゼントをあげます。', options:['で','と','に','へ'], answer:'に', why:'The receiver of giving is marked by に.'},
+  {q:'ともだち___プレゼントをもらいます。', options:['に','を','が','へ'], answer:'に', why:'The source person with もらいます is commonly marked by に.'},
+  {q:'かんじ___わかりません。', options:['を','は','が','で'], answer:'が', why:'わかります takes が for the thing understood.'}
+];
+window.newParticleExercise = function() {
+  const ex = particleExercises[Math.floor(Math.random()*particleExercises.length)];
+  window._particleEx = ex;
+  document.getElementById('particleExercise').innerHTML = `<div class="quiz-box"><p><strong>Question:</strong> ${ex.q}</p><div class="options">${ex.options.map(op => `<button class="option-btn" onclick="submitParticle('${op.replace(/'/g,"&#39;")}')">${op}</button>`).join('')}</div><div id="particleFeedback"></div></div>`;
+}
+window.submitParticle = function(choice) {
+  const ex = window._particleEx;
+  const ok = choice === ex.answer;
+  if(!ok) state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, ex.q]));
+  saveState();
+  document.getElementById('particleFeedback').innerHTML = `<div class="feedback"><strong>${ok?'🟢 Correct!':'🔴 Incorrect.'}</strong><br>Correct answer: ${ex.answer}<br>Why: ${ex.why}</div>`;
+}
+
+function renderGrammar() {
+  const el = document.getElementById('grammar');
+  let html = '<div class="card"><h2>Grammar by Minna no Nihongo Chapter</h2>';
+  Object.keys(grammarByChapter).forEach(ch => {
+    html += `<details ${ch<=10?'':'open'}><summary>Chapter ${ch}${ch>10?' — 🔒 Not learned yet':''}</summary>`;
+    grammarByChapter[ch].forEach((g,idx) => {
+      html += `<div class="card" style="margin-top:12px;background:#fbfbff">
+        <p><strong>Pattern:</strong> ${g.pattern}</p>
+        <p><strong>Meaning:</strong> ${g.meaning}</p>
+        <p><strong>When to use:</strong> ${g.use}</p>
+        <p><strong>Examples:</strong> ${(g.examples||[]).join(' / ')}</p>
+        <p><strong>Common mistake:</strong> ${g.mistake}</p>
+        ${ch<=10 ? `<button class="btn ghost" onclick="practiceGrammar(${ch},${idx})">Practice</button>` : ''}
+      </div>`;
+    });
+    html += '</details>';
+  });
+  html += `<div id="grammarPractice" class="card" style="margin-top:16px"><h3>Grammar Practice</h3><p class="muted">Choose a grammar point and click Practice.</p></div></div>`;
+  el.innerHTML = html;
+}
+window.practiceGrammar = function(ch, idx) {
+  const g = grammarByChapter[ch][idx];
+  let q = {prompt:'', answers:[], why:''};
+  if (g.pattern.includes('すき')) q = {prompt:'Translate: I like coffee.', answers:['わたしはコーヒーがすきです','コーヒーがすきです'], why:'Use が with すき. わたしは can be omitted when understood.'};
+  else if (g.pattern.includes('あります / Person が います')) q = {prompt:'Translate: My wife is at the restaurant.', answers:['つまはレストランにいます','わたしのつまはレストランにいます'], why:'Use に with います for existence/location of a person.'};
+  else if (g.pattern.includes('Object を V')) q = {prompt:'Translate: I drink water.', answers:['みずをのみます','わたしはみずをのみます'], why:'Use を to mark the object of のみます.'};
+  else q = {prompt:`Write one correct example sentence for: ${g.pattern}`, answers:(g.examples||[]).map(normalizeJP), why:'Any fully grammatical beginner sentence matching the pattern is acceptable.'};
+  window._grammarQ = q;
+  document.getElementById('grammarPractice').innerHTML = `<h3>Grammar Practice</h3><p><strong>${g.pattern}</strong></p><p>${q.prompt}</p><input id="grammarAnswer" placeholder="Type your answer in Japanese or English as requested" /><div class="btn-row" style="margin-top:12px"><button class="btn" onclick="submitGrammar()">Submit</button></div><div id="grammarFeedback"></div>`;
+}
+window.submitGrammar = function() {
+  const q = window._grammarQ;
+  const user = document.getElementById('grammarAnswer').value;
+  const ok = q.answers.some(a => normalizeJP(a) === normalizeJP(user));
+  state.studyToday.grammarReviewed += 1;
+  if(!ok) state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, 'grammar production']));
+  saveState();
+  document.getElementById('grammarFeedback').innerHTML = `<div class="feedback"><strong>${ok?'🟢 Correct!':'🔴 Not quite.'}</strong><br>Accepted: ${q.answers.join(' / ')}<br>${ok?'Good pattern control.':'Why: ' + q.why}</div>`;
+}
+
+function renderLocations() {
+  const el = document.getElementById('locations');
+  el.innerHTML = `<div class="grid">
+    <div class="card span-5">
+      <h2>Location Reference</h2>
+      <p><strong>うえ</strong> — above / on</p>
+      <p><strong>した</strong> — below / under</p>
+      <p><strong>まえ</strong> — in front</p>
+      <p><strong>うしろ</strong> — behind</p>
+      <p><strong>なか</strong> — inside</p>
+      <p><strong>そと</strong> — outside</p>
+      <p><strong>となり</strong> — next to</p>
+      <p><strong>ちかく</strong> — near</p>
+      <p><strong>あいだ</strong> — between</p>
+      <hr>
+      <p>Examples:</p>
+      <div class="pill">つくえのうえ</div>
+      <div class="pill">つくえのした</div>
+      <div class="pill">えきのまえ</div>
+      <div class="pill">かばんのなか</div>
+      <div class="pill">うちのとなり</div>
+    </div>
+    <div class="card span-7">
+      <h2>Interactive Exercise</h2>
+      <p><strong>ほんはどこですか？</strong></p>
+      <div id="locationSceneBox"></div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn" onclick="newLocationScene()">New Scene</button></div>
+    </div>
+  </div>`;
+  newLocationScene();
+}
+const locationScenes = [
+  {label:'つくえのうえ', answer:['つくえのうえです','つくえのうえにあります'], book:{left:'46%',top:'132px'}},
+  {label:'つくえのした', answer:['つくえのしたです','つくえのしたにあります'], book:{left:'48%',top:'184px'}},
+  {label:'かばんのなか', answer:['かばんのなかです','かばんのなかにあります'], book:{left:'74%',top:'132px'}, bag:{left:'72%',top:'110px'}},
+  {label:'えきのまえ', answer:['えきのまえです','えきのまえにあります'], book:{left:'88px',top:'86px'}}
+];
+window.newLocationScene = function() {
+  const s = locationScenes[Math.floor(Math.random()*locationScenes.length)];
+  window._loc = s;
+  currentLocationScene = s;
+  const bagHtml = s.bag ? `<div class="bag" style="left:${s.bag.left};top:${s.bag.top}">かばん</div>` : `<div class="bag" style="left:72%;top:118px">かばん</div>`;
+  document.getElementById('locationSceneBox').innerHTML = `<div class="scene">
+    <div class="station">えき</div>
+    <div class="desk"></div>
+    ${bagHtml}
+    <div class="book" style="left:${s.book.left};top:${s.book.top}">ほん</div>
+  </div>
+  <input id="locAnswer" placeholder="Type your answer in Japanese" style="margin-top:12px" />
+  <div class="btn-row" style="margin-top:12px"><button class="btn" onclick="submitLocation()">Submit</button></div>
+  <div id="locFeedback"></div>`;
+}
+window.submitLocation = function() {
+  const s = window._loc;
+  const user = document.getElementById('locAnswer').value;
+  const ok = s.answer.some(a => normalizeJP(a) === normalizeJP(user));
+  if(!ok) state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, 'location expressions']));
+  saveState();
+  document.getElementById('locFeedback').innerHTML = `<div class="feedback"><strong>${ok?'🟢 Correct!':'🔴 Incorrect.'}</strong><br>Correct answer: ${s.answer.join(' / ')}<br>Why: This scene shows the book at <strong>${s.label}</strong>.</div>`;
+}
+
+function renderConversation() {
+  const el = document.getElementById('conversation');
+  el.innerHTML = `<div class="grid"><div class="card span-4"><h2>Scenarios</h2>${conversationScenarios.map((s,i)=>`<div class="metric"><div><strong>${s.name}</strong></div><button class="btn ghost" onclick="startConversation(${i})">Start</button></div>`).join('')}</div><div class="card span-8" id="conversationPlay"><h2>Mini Role-Play</h2><p class="muted">Choose a scenario to begin. You will type answers, submit them, get feedback, and continue the conversation.</p></div></div>`;
+}
+window.startConversation = function(idx) {
+  currentConversation = {scenario: conversationScenarios[idx], step:0, score:0};
+  renderConversationStep();
+}
+function renderConversationStep() {
+  const box = document.getElementById('conversationPlay');
+  const sc = currentConversation.scenario;
+  const step = sc.steps[currentConversation.step];
+  box.innerHTML = `<h2>${sc.name}</h2><div class="quiz-box"><p><strong>Situation:</strong> ${sc.name}</p><p><strong>Other person:</strong> ${step.npc}</p><p><strong>Your turn:</strong> ${step.q}</p><input id="convAnswer" placeholder="Type what you would say in Japanese" /><div class="btn-row" style="margin-top:12px"><button class="btn" onclick="submitConversation()">Submit</button></div><div id="convFeedback"></div><p class="tiny">Step ${currentConversation.step+1} / ${sc.steps.length}</p></div>`;
+}
+window.submitConversation = function() {
+  const step = currentConversation.scenario.steps[currentConversation.step];
+  const user = document.getElementById('convAnswer').value;
+  const ok = step.acceptable.some(a => normalizeJP(a) === normalizeJP(user));
+  if(ok) currentConversation.score += 1;
+  else state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, currentConversation.scenario.name]));
+  let nextBtn = '';
+  if(currentConversation.step < currentConversation.scenario.steps.length - 1) {
+    nextBtn = `<button class="btn secondary" onclick="nextConversation()">Next</button>`;
+  } else {
+    nextBtn = `<button class="btn secondary" onclick="finishConversation()">Finish</button>`;
+  }
+  document.getElementById('convFeedback').innerHTML = `<div class="feedback"><strong>${ok?'🟢 Good response!':'🔴 Needs correction.'}</strong><br>Your answer: ${user || '(blank)'}<br>Accepted: ${step.acceptable.join(' / ')}<br>${ok?'Nice work.':'Why: ' + step.explain}<div class="btn-row" style="margin-top:10px">${nextBtn}</div></div>`;
+}
+window.nextConversation = function() { currentConversation.step += 1; renderConversationStep(); }
+window.finishConversation = function() {
+  const total = currentConversation.scenario.steps.length;
+  const pct = Math.round(currentConversation.score/total*100);
+  document.getElementById('conversationPlay').innerHTML = `<h2>${currentConversation.scenario.name}</h2><div class="feedback"><strong>Conversation complete</strong><br>Score: ${currentConversation.score} / ${total} — ${pct}%<br>${pct>=80?'You handled the scenario well.':'Review the corrected sentences and try again.'}</div>`;
+  saveState();
+}
+
+function renderReading() {
+  const el = document.getElementById('reading');
+  el.innerHTML = `<div class="grid"><div class="card span-4"><h2>Stories</h2>${readingPassages.map((r,i)=>`<div class="metric"><div><strong>${r.title}</strong><div class="tiny">${r.chapter}</div></div><button class="btn ghost" onclick="startReading(${i})">Open</button></div>`).join('')}</div><div class="card span-8" id="readingBox"><h2>Reading Practice</h2><p class="muted">Choose a story. Read first, then answer questions. Answers are not shown until you submit.</p></div></div>`;
+}
+window.startReading = function(i) {
+  currentReading = {item: readingPassages[i], answers:{}, graded:false};
+  const r = currentReading.item;
+  document.getElementById('readingBox').innerHTML = `<h2>${r.title}</h2><div class="card" style="background:#fbfbff">${r.text.map(line => `<div class="story-line">${line}</div>`).join('')}</div>
+    <div style="height:12px"></div>
+    <div id="readingQuestions">${r.questions.map((q,idx)=>renderReadingQuestion(q,idx)).join('')}</div>
+    <div class="btn-row"><button class="btn" onclick="submitReading()">Submit Answers</button></div>
+    <div id="readingFeedback"></div>`;
+}
+function renderReadingQuestion(q, idx) {
+  if(q.type === 'mc') {
+    return `<div class="quiz-box" style="margin-bottom:12px"><p><strong>Q${idx+1}.</strong> ${q.q}</p>${q.options.map(op => `<label style="display:block;margin:6px 0"><input type="radio" name="reading_${idx}" value="${op}"> ${op}</label>`).join('')}</div>`;
+  }
+  return `<div class="quiz-box" style="margin-bottom:12px"><p><strong>Q${idx+1}.</strong> ${q.q}</p><input id="reading_${idx}" /></div>`;
+}
+window.submitReading = function() {
+  const r = currentReading.item;
+  let score = 0;
+  let out = '';
+  r.questions.forEach((q,idx) => {
+    let user = '';
+    let ok = false;
+    if(q.type === 'mc') {
+      const checked = document.querySelector(`input[name="reading_${idx}"]:checked`);
+      user = checked ? checked.value : '';
+      ok = user === q.answer;
+    } else {
+      user = document.getElementById(`reading_${idx}`).value;
+      ok = q.acceptable.some(a => normalizeJP(a) === normalizeJP(user));
+    }
+    if(ok) score += 1;
+    out += `<div class="feedback"><strong>${ok?'🟢 Correct':'🔴 Incorrect'}</strong><br>Q${idx+1}: ${q.q}<br>Your answer: ${user || '(blank)'}<br>Correct: ${q.answer || q.acceptable.join(' / ')}<br>Explanation: ${q.explain}</div>`;
+  });
+  const pct = Math.round(score / r.questions.length * 100);
+  state.studyToday.readingCompleted += 1;
+  if(pct < 80) state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, 'reading comprehension']));
+  saveState();
+  document.getElementById('readingFeedback').innerHTML = `<h3>Reading Score: ${score} / ${r.questions.length} — ${pct}%</h3>${out}`;
+}
+
+function renderListening() {
+  const el = document.getElementById('listening');
+  el.innerHTML = `<div class="grid"><div class="card span-4"><h2>Listening Sets</h2>${listeningItems.map((r,i)=>`<div class="metric"><div><strong>${r.title}</strong></div><button class="btn ghost" onclick="startListening(${i})">Start</button></div>`).join('')}</div><div class="card span-8" id="listeningBox"><h2>Listening Practice</h2><p class="muted">Press play/listen first. The transcript stays hidden until you submit.</p></div></div>`;
+}
+window.startListening = function(i) {
+  currentListening = {item: listeningItems[i]};
+  const l = currentListening.item;
+  document.getElementById('listeningBox').innerHTML = `<h2>${l.title}</h2><div class="quiz-box"><p><strong>🔊 Listen</strong></p><div class="btn-row"><button class="btn" onclick="speakText('${l.transcript.replace(/'/g,"\\'")}')">Play Audio</button></div><p class="tiny">If audio is unavailable in your browser, this uses built-in speech synthesis when supported.</p></div>
+    <div style="height:12px"></div>
+    ${l.questions.map((q,idx)=>renderListeningQuestion(q,idx)).join('')}
+    <div class="btn-row"><button class="btn" onclick="submitListening()">Submit Answers</button></div>
+    <div id="listeningFeedback"></div>`;
+}
+function renderListeningQuestion(q, idx) {
+  if(q.type === 'mc') return `<div class="quiz-box" style="margin-bottom:12px"><p><strong>Q${idx+1}.</strong> ${q.q}</p>${q.options.map(op=>`<label style="display:block;margin:6px 0"><input type="radio" name="listening_${idx}" value="${op}"> ${op}</label>`).join('')}</div>`;
+  return `<div class="quiz-box" style="margin-bottom:12px"><p><strong>Q${idx+1}.</strong> ${q.q}</p><input id="listening_${idx}" /></div>`;
+}
+window.speakText = function(text) {
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } else {
+    alert('Speech synthesis is not supported in this browser.');
+  }
+}
+window.submitListening = function() {
+  const l = currentListening.item;
+  let score = 0, out='';
+  l.questions.forEach((q,idx)=>{
+    let user='', ok=false;
+    if(q.type==='mc') {
+      const checked = document.querySelector(`input[name="listening_${idx}"]:checked`);
+      user = checked ? checked.value : '';
+      ok = user === q.answer;
+    } else {
+      user = document.getElementById(`listening_${idx}`).value;
+      ok = q.acceptable.some(a => normalizeJP(a) === normalizeJP(user));
+    }
+    if(ok) score += 1;
+    out += `<div class="feedback"><strong>${ok?'🟢 Correct':'🔴 Incorrect'}</strong><br>Your answer: ${user || '(blank)'}<br>Correct: ${q.answer || q.acceptable.join(' / ')}<br>Explanation: ${q.explain}</div>`;
+  });
+  const pct = Math.round(score / l.questions.length * 100);
+  state.studyToday.listeningCompleted += 1;
+  if(pct < 80) state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, 'listening']));
+  saveState();
+  document.getElementById('listeningFeedback').innerHTML = `<h3>Listening Score: ${score} / ${l.questions.length} — ${pct}%</h3><div class="feedback"><strong>Transcript:</strong> ${l.transcript}<br><strong>Meaning:</strong> ${l.meaning}</div>${out}`;
+}
+
+function generateQuestionPool() {
+  return [
+    {type:'mc', category:'Vocabulary', q:'What does かぞく mean?', options:['ticket','family','station','friend'], answer:'family', explain:'かぞく means family.'},
+    {type:'text-jp', category:'Grammar', q:'Translate: I like coffee.', answers:['わたしはコーヒーがすきです','コーヒーがすきです'], explain:'Use が with すき.'},
+    {type:'particle', category:'Particles', q:'レストラン___ごはんをたべます。', options:['に','で','へ','が'], answer:'で', explain:'Actions happen at a place with で.'},
+    {type:'text-jp', category:'Sentence construction', q:'Translate: My wife is at the restaurant.', answers:['つまはレストランにいます','わたしのつまはレストランにいます'], explain:'Use に with います.'},
+    {type:'mc', category:'Particles', q:'Choose the correct sentence.', options:['わたしはコーヒーをすきです。','わたしはコーヒーがすきです。','わたしがコーヒーはすきです。','わたしにコーヒーがすきです。'], answer:'わたしはコーヒーがすきです。', explain:'すき takes が for the liked thing.'},
+    {type:'text-en', category:'Vocabulary', q:'Translate: パンをたべます。', answers:['eat bread','i eat bread'], explain:'パン = bread, たべます = eat.'},
+    {type:'error', category:'Grammar', q:'Correct this: おいしです', answers:['おいしいです'], explain:'い-adjectives keep い before です.'},
+    {type:'error', category:'Particles', q:'Correct this: つまはレストランがいます', answers:['つまはレストランにいます'], explain:'A person existing at a place uses に + います.'},
+    {type:'text-jp', category:'Situation-Based Response', q:'At a store, say: “Bread and coffee, please.”', answers:['パンとコーヒーをください','パンとコーヒーをおねがいします'], explain:'Both are natural and polite.'},
+    {type:'text-jp', category:'Locations', q:'Translate: The book is on the desk.', answers:['ほんはつくえのうえにあります'], explain:'Thing existence uses あります.'},
+    {type:'mc', category:'Grammar', q:'Which is correct?', options:['かんじをわかりません。','かんじがわかりません。','かんじにわかりません。','かんじではわかりません。'], answer:'かんじがわかりません。', explain:'わかります takes が.'},
+    {type:'text-jp', category:'Free Writing', q:'Write one natural sentence about what your wife likes.', answers:['つまはコーヒーがすきです','わたしのつまはコーヒーがすきです','つまはケーキがすきです','わたしのつまはケーキがすきです'], explain:'Must be grammatical and use が with すき.'},
+    {type:'mc', category:'Vocabulary', q:'What does きっぷ mean?', options:['ticket','present','bag','flower'], answer:'ticket', explain:'きっぷ means ticket.'},
+    {type:'particle', category:'Particles', q:'ともだち___プレゼントをあげます。', options:['と','に','で','が'], answer:'に', explain:'Receiver of giving is marked by に.'},
+    {type:'text-jp', category:'Sentence construction', q:'Translate: I go to the convenience store with my friend.', answers:['ともだちとコンビニへいきます','ともだちとコンビニにいきます','わたしはともだちとコンビニへいきます'], explain:'Use と for companion and へ/に for destination.'},
+    {type:'error', category:'Spelling', q:'Correct this: サカー', answers:['サッカー'], explain:'Small ッ is needed.'},
+    {type:'error', category:'Vocabulary', q:'Correct this: カーキ', answers:['ケーキ'], explain:'The intended word is ケーキ.'},
+    {type:'text-jp', category:'Particles', q:'Fill in the blank with the full sentence: I do not understand kanji at all.', answers:['かんじがぜんぜんわかりません'], explain:'Use が with わかります, and ぜんぜん with negative.'},
+    {type:'mc', category:'Grammar', q:'Which sentence means “The book is inside the bag”?', options:['ほんはかばんのなかにあります。','ほんはかばんでなかにあります。','ほんはかばんをなかにあります。','ほんはかばんがなかです。'], answer:'ほんはかばんのなかにあります。', explain:'Use の + location noun + にあります.'},
+    {type:'text-jp', category:'Challenge', q:'Translate: Because I like coffee, I drink it every morning.', answers:['コーヒーがすきですからまいあさのみます','わたしはコーヒーがすきですからまいあさのみます'], explain:'Use から for reason and keep the grammar within learned scope.'}
+  ];
+}
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+window.startQuizMode = function(mode) {
+  const pool = shuffle(generateQuestionPool());
+  let count = 10;
+  if(mode==='20') count = 20;
+  if(mode==='mixed') count = 20;
+  if(mode==='challenge') count = 12;
+  if(mode==='chapter') {
+    const ch = Number(document.getElementById('chapterSelect').value || 1);
+    const filtered = pool.filter(q => {
+      if(ch<=6) return ['Vocabulary','Grammar','Particles','Sentence construction'].includes(q.category);
+      if(ch===9) return ['Particles','Grammar','Sentence construction'].includes(q.category);
+      if(ch===10) return ['Locations','Grammar','Sentence construction','Particles'].includes(q.category);
+      return true;
+    });
+    currentQuiz = {mode:`Chapter ${ch} Quiz`, questions: filtered.slice(0,10), index:0, score:0, breakdown:{Vocabulary:0,Particles:0,Grammar:0,'Sentence construction':0,Reading:0,Listening:0,Locations:0,Challenge:0,Spelling:0}, totals:{Vocabulary:0,Particles:0,Grammar:0,'Sentence construction':0,Reading:0,Listening:0,Locations:0,Challenge:0,Spelling:0}, mistakes:[]};
+  } else {
+    currentQuiz = {mode: mode==='quick'?'Quick Quiz':mode==='20'?'20-Minute Review':mode==='mixed'?'Mixed Review':'Challenge', questions: pool.slice(0,count), index:0, score:0, breakdown:{Vocabulary:0,Particles:0,Grammar:0,'Sentence construction':0,Reading:0,Listening:0,Locations:0,Challenge:0,Spelling:0}, totals:{Vocabulary:0,Particles:0,Grammar:0,'Sentence construction':0,Reading:0,Listening:0,Locations:0,Challenge:0,Spelling:0}, mistakes:[]};
+  }
+  renderQuizQuestion();
+}
+function renderQuiz() {
+  const el = document.getElementById('quiz');
+  el.innerHTML = `<div class="grid"><div class="card span-4"><h2>Quiz Modes</h2><div class="btn-row"><button class="btn" onclick="startQuizMode('quick')">Quick Quiz</button><button class="btn secondary" onclick="startQuizMode('20')">20-Minute Review</button><button class="btn warn" onclick="startQuizMode('mixed')">Mixed Review</button><button class="btn ghost" onclick="startQuizMode('challenge')">Challenge</button></div><div style="height:12px"></div><label><strong>Chapter Quiz</strong></label><select id="chapterSelect">${Array.from({length:10},(_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join('')}</select><div style="height:10px"></div><button class="btn ghost" onclick="startQuizMode('chapter')">Start Chapter Quiz</button><hr><p class="tiny">Free-writing answers accept reasonable variations in punctuation, spacing, and some omitted obvious subjects, but not incorrect grammar.</p></div><div class="card span-8" id="quizBox"><h2>Interactive Quiz</h2><p class="muted">Start a quiz mode. The answer will not be shown until you submit.</p></div></div>`;
+}
+function renderQuizQuestion() {
+  const box = document.getElementById('quizBox');
+  const q = currentQuiz.questions[currentQuiz.index];
+  currentQuiz.totals[q.category] = (currentQuiz.totals[q.category] || 0) + 1;
+  let body = `<h2>${currentQuiz.mode}</h2><div class="quiz-box"><p><strong>Question ${currentQuiz.index+1} / ${currentQuiz.questions.length}</strong></p><p><span class="pill">${q.category}</span></p><p>${q.q}</p>`;
+  if(q.type==='mc' || q.type==='particle') {
+    body += `<div class="options">${q.options.map(op=>`<button class="option-btn" onclick="submitQuizAnswer('${op.replace(/'/g,"&#39;")}')">${op}</button>`).join('')}</div>`;
+  } else {
+    body += `<input id="quizInput" placeholder="Type your answer" /><div class="btn-row" style="margin-top:12px"><button class="btn" onclick="submitQuizTyped()">Submit</button></div>`;
+  }
+  body += `<div id="quizFeedback"></div></div>`;
+  box.innerHTML = body;
+}
+function typoDistance(a,b) {
+  if (a===b) return 0;
+  if (!a || !b) return Math.max(a.length,b.length);
+  const dp = Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=0;i<=a.length;i++) dp[i][0]=i;
+  for(let j=0;j<=b.length;j++) dp[0][j]=j;
+  for(let i=1;i<=a.length;i++){
+    for(let j=1;j<=b.length;j++){
+      const cost = a[i-1]===b[j-1]?0:1;
+      dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+cost);
+    }
+  }
+  return dp[a.length][b.length];
+}
+function evaluateAnswer(q, user) {
+  const norm = normalizeJP(user);
+  if(q.answer) {
+    return {ok: norm === normalizeJP(q.answer), best:q.answer, note:q.explain, severity:'normal'};
+  }
+  const accepted = q.answers || [];
+  for(const a of accepted) {
+    if(norm === normalizeJP(a)) return {ok:true, best:a, note:q.explain, severity:'normal'};
+  }
+  let typoHit = null;
+  for(const a of accepted) {
+    if(typoDistance(norm, normalizeJP(a)) <= 1) { typoHit = a; break; }
+  }
+  if(typoHit) {
+    return {ok:false, best:typoHit, note:'Very close. This looks like a small typo/spelling issue rather than a full grammar error. ' + q.explain, severity:'typo'};
+  }
+  const common = state.progress.commonMistakes[norm];
+  if(common) {
+    return {ok:false, best:common.correct, note:`This matches a tracked ${common.type} mistake. ${q.explain}`, severity:common.type};
+  }
+  return {ok:false, best:accepted[0] || q.answer, note:q.explain, severity:'grammar'};
+}
+window.submitQuizAnswer = function(choice) {
+  handleQuizSubmit(choice);
+}
+window.submitQuizTyped = function() {
+  const val = document.getElementById('quizInput').value;
+  handleQuizSubmit(val);
+}
+function handleQuizSubmit(user) {
+  const q = currentQuiz.questions[currentQuiz.index];
+  const result = evaluateAnswer(q, user);
+  if(result.ok) {
+    currentQuiz.score += 1;
+    currentQuiz.breakdown[q.category] = (currentQuiz.breakdown[q.category] || 0) + 1;
+  } else {
+    currentQuiz.mistakes.push({category:q.category, q:q.q, user, correct:result.best, severity:result.severity});
+    state.progress.weakAreas = Array.from(new Set([...state.progress.weakAreas, q.category]));
+  }
+  const nextLabel = currentQuiz.index < currentQuiz.questions.length - 1 ? 'Next Question' : 'Finish Quiz';
+  document.getElementById('quizFeedback').innerHTML = `<div class="feedback"><strong>${result.ok?'🟢 Correct!':'🔴 Almost!'}</strong><br>${result.ok?`Answer: ${result.best}`:`Your answer: ${user || '(blank)'}<br>Better answer: ${result.best}<br>Why: ${result.note}<br>Mistake type: ${result.severity}`}
+    <div class="btn-row" style="margin-top:10px"><button class="btn secondary" onclick="nextQuizQuestion()">${nextLabel}</button></div></div>`;
+}
+window.nextQuizQuestion = function() {
+  currentQuiz.index += 1;
+  if(currentQuiz.index >= currentQuiz.questions.length) return finishQuiz();
+  renderQuizQuestion();
+}
+function finishQuiz() {
+  const pct = Math.round(currentQuiz.score / currentQuiz.questions.length * 100);
+  state.studyToday.quizScore = `${currentQuiz.score} / ${currentQuiz.questions.length} — ${pct}%`;
+  state.progress.history.push({date:new Date().toISOString(), mode:currentQuiz.mode, score:pct});
+  if(pct >= 80) {
+    state.progress.chapters[10].quiz = Math.min(100, state.progress.chapters[10].quiz + 2);
+    state.progress.chapters[10].production = Math.min(100, state.progress.chapters[10].production + 1);
+  }
+  saveState();
+  const strong = [], needs = [];
+  Object.keys(currentQuiz.totals).forEach(cat => {
+    const t = currentQuiz.totals[cat];
+    if(!t) return;
+    const s = currentQuiz.breakdown[cat] || 0;
+    const p = Math.round(s/t*100);
+    if(p >= 80) strong.push(cat);
+    else needs.push(cat);
+  });
+  document.getElementById('quizBox').innerHTML = `<h2>${currentQuiz.mode} Complete</h2>
+    <div class="feedback"><strong>Score: ${currentQuiz.score} / ${currentQuiz.questions.length} — ${pct}%</strong><br><br>
+    <strong>Strong:</strong><br>${strong.length?strong.map(x=>'🟢 '+x).join('<br>'):'None yet'}<br><br>
+    <strong>Needs review:</strong><br>${needs.length?needs.map(x=>'🟡 '+x).join('<br>'):'None'}<br><br>
+    <strong>Recommended review:</strong><br>${state.progress.weakAreas.slice(-3).join('<br>')}
+    </div>
+    ${currentQuiz.mistakes.length?`<h3>Corrections</h3>${currentQuiz.mistakes.map(m=>`<div class="feedback"><strong>${m.category}</strong><br>Question: ${m.q}<br>Your answer: ${m.user || '(blank)'}<br>Correct: ${m.correct}<br>Type: ${m.severity}</div>`).join('')}`:''}`;
+}
+
+function renderReview() {
+  const el = document.getElementById('review');
+  el.innerHTML = `<div class="grid"><div class="card span-4"><h2>Review Session Generator</h2><div class="btn-row"><button class="btn" onclick="startReview('20')">START 20-MINUTE REVIEW</button><button class="btn secondary" onclick="startReview('40')">START 40-MINUTE SESSION</button><button class="btn warn" onclick="startReview('120')">START 2-HOUR SESSION</button></div><p class="tiny" style="margin-top:10px">Questions are generated dynamically so the mix changes.</p></div><div class="card span-8" id="reviewBox"><h2>Review Planner</h2><p class="muted">Choose a study session.</p></div></div>`;
+}
+window.startReview = function(mode) {
+  const weak = state.progress.weakAreas.slice(-4);
+  let blocks = [];
+  if(mode==='20') blocks = [
+    ['5 min','Vocabulary','Word recall and mini translation'],
+    ['5 min','Particles','は vs が, に vs で, に vs へ'],
+    ['5 min','Grammar','すき / わかります / あります / います'],
+    ['5 min','Sentence production','Translate and free writing']
+  ];
+  else if(mode==='40') blocks = [
+    ['10 min','Vocabulary','Mixed category recall'],
+    ['10 min','Particles','High-frequency contrasts'],
+    ['10 min','Grammar + Locations','Existence and location expressions'],
+    ['10 min','Quiz + Correction','Targeted weak points']
+  ];
+  else blocks = [
+    ['20 min','Review','Vocabulary and particles'],
+    ['20 min','New Grammar','Only if Chapter 10 review is stable'],
+    ['20 min','Reading','N5 story + comprehension'],
+    ['20 min','Listening','Dialogue + transcript check'],
+    ['20 min','Scenario Practice','Role-play'],
+    ['20 min','Quiz','Mixed review'],
+    ['20 min','Final Review','Correct mistakes and summarize']
+  ];
+  currentReview = {mode, blocks};
+  document.getElementById('reviewBox').innerHTML = `<h2>${mode==='20'?'20-Minute Review':mode==='40'?'40-Minute Session':'2-Hour Session'}</h2>
+    ${blocks.map(b=>`<div class="feedback"><strong>${b[0]} — ${b[1]}</strong><br>${b[2]}</div>`).join('')}
+    <div class="feedback"><strong>Dynamic focus based on your weak areas:</strong><br>${weak.join('<br>') || 'No weak areas tracked yet.'}</div>
+    <div class="btn-row"><button class="btn" onclick="jumpToQuizFromReview()">Start Practice Quiz Now</button></div>`;
+}
+window.jumpToQuizFromReview = function() {
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));
+  const idx = tabDefs.findIndex(t=>t[0]==='quiz');
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  document.getElementById('quiz').classList.add('active');
+  startQuizMode('20');
+}
+
+function renderProgress() {
+  const el = document.getElementById('progress');
+  const rows = Object.entries(state.progress.chapters).map(([ch,data]) => {
+    const ov = overallChapterPercent(data);
+    return `<tr><td>${ch}</td><td>${data.grammar}%</td><td>${data.vocabulary}%</td><td>${data.reading}%</td><td>${data.listening}%</td><td>${data.production}%</td><td>${ov}%</td></tr>`;
+  }).join('');
+  const chartRows = Object.entries(state.progress.chapters).slice(0,10).map(([ch,data]) => {
+    const ov = overallChapterPercent(data);
+    return `<div><div class="metric"><strong>Chapter ${ch}</strong><span>${ov}%</span></div>${barHTML(ov)}</div>`;
+  }).join('');
+  el.innerHTML = `<div class="grid"><div class="card span-7"><h2>Chapter Progress Table</h2><table><thead><tr><th>Chapter</th><th>Grammar</th><th>Vocabulary</th><th>Reading</th><th>Listening</th><th>Production</th><th>Overall</th></tr></thead><tbody>${rows}</tbody></table></div><div class="card span-5"><h2>Visual Progress Graph</h2><div class="chart-wrap">${chartRows}</div><hr><h3>Tracked Common Mistakes</h3>${Object.entries(state.progress.commonMistakes).map(([wrong,obj])=>`<div class="feedback"><strong>❌ ${wrong}</strong><br>✅ ${obj.correct}<br>Type: ${obj.type}</div>`).join('')}</div></div>`;
+}
+
+createTabs();
+renderDashboard();
+renderCheatSheet();
+renderVocabulary();
+renderParticles();
+renderGrammar();
+renderLocations();
+renderConversation();
+renderReading();
+renderListening();
+renderQuiz();
+renderReview();
+renderProgress();
+setInterval(saveState, 30000);
+window.addEventListener('beforeunload', saveState);
 </script>
 </body>
 </html>
